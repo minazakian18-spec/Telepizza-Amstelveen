@@ -1,12 +1,19 @@
 // Blogartikelen. body is HTML; houd feiten controleerbaar en link naar relevante pagina's.
-export interface Article { slug: string; title: string; desc: string; date: string; updated?: string; img: string; imgAlt: string; intro: string; body: string }
+//
+// BLOGFOTO AANPASSEN (zie ook docs/blogfoto-aanpassen.md):
+//  - img:    pad naar de foto. Zet nieuwe foto's in public/images/blog/ en noem ze naar de slug.
+//            Beste formaat: liggend 16:10, bijvoorbeeld 1600 x 1000 pixels.
+//  - imgPos: (optioneel) welk deel van de foto zichtbaar blijft als er toch iets afvalt,
+//            bijv. 'center', 'top', 'bottom', 'left', 'right' of '50% 30%'. Standaard 'center'.
+//  - imgAlt: korte omschrijving van de foto (voor Google en blinde bezoekers).
+export interface Article { slug: string; title: string; desc: string; date: string; updated?: string; img: string; imgPos?: string; imgAlt: string; intro: string; body: string }
 
 export const articles: Article[] = [
   {
     slug: '4-8-sterren-google-reviews',
     title: 'Dankjewel Amstelveen: Telepizza nu 4,8 sterren op Google',
     desc: 'Telepizza Amstelveen staat nu op 4,8 sterren op Google, met bijna 1.500 reviews. Lees wat gasten waarderen en hoe jij je ervaring deelt.',
-    date: '2026-12-12', img: '/images/blog-4-8-sterren.webp', imgAlt: 'Telepizza Amstelveen scoort 4,8 sterren op Google met bijna 1.500 reviews',
+    date: '2026-12-12', img: '/images/blog/4-8-sterren-google-reviews.webp', imgAlt: 'Telepizza Amstelveen scoort 4,8 sterren op Google met bijna 1.500 reviews',
     intro: 'Onze score op Google is gestegen van 4,7 naar 4,8 sterren, en we tellen inmiddels bijna 1.500 reviews. Voor een lokaal restaurant in Amstelveen is dat iets waar we als team ontzettend trots op zijn, en vooral dankbaar voor.',
     body: `
 <h2>Van 4,7 naar 4,8: waarom dat zoveel betekent</h2>
@@ -32,7 +39,7 @@ export const articles: Article[] = [
     slug: 'kerst-vieren-amstelveen',
     title: 'Kerst vieren in Amstelveen: gezellig tafelen bij Telepizza',
     desc: 'Op zoek naar een gezellig kerstdiner in Amstelveen? Geniet bij Telepizza van Italiaanse klassiekers, halal vlees en ons driegangenmenu voor € 25,95.',
-    date: '2026-12-06', img: '/images/blog-kerst.webp', imgAlt: 'Pizza’s met kerstlampjes en sneeuw: Buon Natale bij Telepizza Amstelveen',
+    date: '2026-12-06', img: '/images/blog/kerst-vieren-amstelveen.webp', imgAlt: 'Pizza’s met kerstlampjes en sneeuw: Buon Natale bij Telepizza Amstelveen',
     intro: 'December is de maand van samenkomen: lange avonden, lichtjes op straat en een tafel vol mensen die je dierbaar zijn. Tussen boodschappen, cadeaus en drukke agenda’s blijft er weinig tijd over om uren in de keuken te staan. Daarom nodigen we je uit om deze feestdagen bij Telepizza in Amstelveen aan tafel te schuiven, of de Italiaanse keuken gewoon thuis te laten bezorgen.',
     body: `
 <h2>Een Italiaans kerstdiner zonder gedoe</h2>

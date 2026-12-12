@@ -208,7 +208,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage
 
   {lang === 'nl' && <section class="sec alt"><div class="wrap">
     <div class="head"><div><p class="eyebrow">Uit de keuken</p><h2>{L.stories}</h2></div><a class="btn" href="/blog/">{L.all}</a></div>
-    <div class="journal">{articles.slice(0, 3).map(a => <a href={`/blog/${a.slug}/`}><img src={a.img} alt={a.imgAlt} width="800" height="800" loading="lazy" decoding="async" /><small>Blog · {new Date(a.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}</small><h3>{a.title}</h3></a>)}</div>
+    <div class="journal">{articles.slice(0, 3).map(a => <a href={`/blog/${a.slug}/`}><img src={a.img} alt={a.imgAlt} style={`object-position:${a.imgPos ?? 'center'}`} width="1200" height="750" loading="lazy" decoding="async" /><small>Blog · {new Date(a.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}</small><h3>{a.title}</h3></a>)}</div>
   </div></section>}
 
   <section class="sec alt"><div class="wrap">
