@@ -126,7 +126,7 @@ export const moreArticles: Article[] = [
 <h2>Een familiebedrijf</h2>
 <p>Telepizza is een familiebedrijf. Chef Mario staat in de keuken en Thomas zorgt op de vloer dat elke gast zich welkom voelt. Gasten noemen in hun reviews vaak de gastvrijheid, en Thomas wordt regelmatig bij naam genoemd.</p>
 <h2>Geliefd bij gasten</h2>
-<p>Met een gemiddelde van 4,7 sterren uit ruim 1.300 Google-reviews beoordelen onze gasten Telepizza bijzonder goed. Lees meer <a href="/over-ons-italiaans-restaurant-amstelveen/">over ons</a> of bekijk de <a href="/reviews/">reviews</a>.</p>`,
+<p>Met een gemiddelde van 4,8 sterren uit bijna 1.500 Google-reviews beoordelen onze gasten Telepizza bijzonder goed. Lees meer <a href="/over-ons-italiaans-restaurant-amstelveen/">over ons</a> of bekijk de <a href="/reviews/">reviews</a>.</p>`,
   },
   {
     slug: 'cocktails-en-pizza-amstelveen',

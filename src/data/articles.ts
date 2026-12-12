@@ -3,6 +3,56 @@ export interface Article { slug: string; title: string; desc: string; date: stri
 
 export const articles: Article[] = [
   {
+    slug: '4-8-sterren-google-reviews',
+    title: 'Dankjewel Amstelveen: Telepizza nu 4,8 sterren op Google',
+    desc: 'Telepizza Amstelveen staat nu op 4,8 sterren op Google, met bijna 1.500 reviews. Lees wat gasten waarderen en hoe jij je ervaring deelt.',
+    date: '2026-12-12', img: '/images/restaurant-binnen.webp', imgAlt: 'Restaurantzaal van Telepizza Amstelveen',
+    intro: 'Onze score op Google is gestegen van 4,7 naar 4,8 sterren, en we tellen inmiddels bijna 1.500 reviews. Voor een lokaal restaurant in Amstelveen is dat iets waar we als team ontzettend trots op zijn, en vooral dankbaar voor.',
+    body: `
+<h2>Van 4,7 naar 4,8: waarom dat zoveel betekent</h2>
+<p>Bij bijna 1.500 beoordelingen beweegt een gemiddelde niet zomaar. Om van 4,7 naar 4,8 te gaan, moeten heel veel gasten achter elkaar een topervaring hebben gehad. Het gaat dus niet om één goede avond, maar om elke dag opnieuw: verse pizza, vriendelijke service en bezorging die warm aankomt.</p>
+<h2>Wat onze gasten waarderen</h2>
+<ul>
+<li><strong>Vers en vol van smaak:</strong> handgerekt deeg, huisgemaakte tomatensaus en pasta die met zorg wordt bereid. Lees meer over onze <a href="/pizza-amstelveen/">pizza</a> en <a href="/pasta-amstelveen/">pasta</a>.</li>
+<li><strong>Halal vlees:</strong> iedereen kan zorgeloos mee-eten. Meer daarover op onze <a href="/halal-restaurant-amstelveen/">halal-pagina</a>.</li>
+<li><strong>Gastvrijheid:</strong> een familiebedrijf waar je je welkom voelt, of je nu aan tafel zit of afhaalt.</li>
+<li><strong>Eerlijke prijzen:</strong> goed eten hoeft geen fortuin te kosten.</li>
+</ul>
+<h2>Achter elke ster zit een team</h2>
+<p>Die 4,8 sterren zijn niet van ons alleen. Ze zijn van de koks die elk deeg met aandacht bereiden, van de bezorgers die door weer en wind rijden en van de bediening die jou als gast welkom laat voelen. Dankjewel aan iedereen die hier elke dag aan bijdraagt.</p>
+<h2>Wij lezen elke review</h2>
+<p>Iedere beoordeling wordt gelezen, de lovende én de kritische. Complimenten geven ons energie, tips helpen ons beter te worden. Juist die feedback heeft ons stap voor stap laten groeien naar waar we nu staan.</p>
+<h2>Help ons naar 1.500 (en verder!)</h2>
+<p>We zitten zo dichtbij de 1.500 reviews. Heb je onlangs bij ons gegeten of besteld? Deel je ervaring dan op Google: het kost een minuutje en helpt andere Amstelveners om ons te vinden. Zoek op <strong>Restaurant Telepizza Amstelveen</strong> en klik op <em>Review schrijven</em>, of lees eerst wat anderen zeggen op onze <a href="/reviews/">reviewpagina</a>.</p>
+<h2>Nog nooit bij ons geweest?</h2>
+<p>Ontdek dan zelf waar al die sterren vandaan komen. <a href="/restaurant-amstelveen/">Reserveer een tafel</a> aan de Amsterdamseweg 452, haal af of <a href="/bezorgen-amstelveen/">laat bezorgen</a>. Grazie mille, Amstelveen, op naar de volgende ster!</p>
+`,
+  },
+  {
+    slug: 'kerst-vieren-amstelveen',
+    title: 'Kerst vieren in Amstelveen: gezellig tafelen bij Telepizza',
+    desc: 'Op zoek naar een gezellig kerstdiner in Amstelveen? Geniet bij Telepizza van Italiaanse klassiekers, halal vlees en ons driegangenmenu voor € 25,95.',
+    date: '2026-12-06', img: '/images/eigen/pizzas-tonno-en-bbq-op-tafel.webp', imgAlt: 'Pizza’s op tafel om te delen bij Telepizza Amstelveen',
+    intro: 'December is de maand van samenkomen: lange avonden, lichtjes op straat en een tafel vol mensen die je dierbaar zijn. Tussen boodschappen, cadeaus en drukke agenda’s blijft er weinig tijd over om uren in de keuken te staan. Daarom nodigen we je uit om deze feestdagen bij Telepizza in Amstelveen aan tafel te schuiven, of de Italiaanse keuken gewoon thuis te laten bezorgen.',
+    body: `
+<h2>Een Italiaans kerstdiner zonder gedoe</h2>
+<p>In Italië draait Kerst om eten, familie en tijd voor elkaar. Die sfeer brengen we graag naar Amstelveen. Begin met een fris voorgerecht, ga door met een vers gebakken pizza of een rijk pastagerecht en sluit af met iets zoets. Geen afwas, geen stress, alleen genieten.</p>
+<p><strong>Tip:</strong> ons driegangenmenu voor € 25,95 is ideaal voor een ontspannen kerstavond. Kies een voorgerecht en een hoofdgerecht en sluit af met onze tiramisu.</p>
+<h2>Iedereen aan tafel: halal vlees</h2>
+<p>Bij een feestmaal wil je dat iedereen zorgeloos mee kan eten. Daarom werken we met halal vlees: onze ham is kalkoen, salami en pepperoni zijn van rund, de spareribs zijn halal kalfsvlees en onze shoarma is lamsvlees. De paar gerechten met varkensvlees, zoals Parmaham en bacon, staan duidelijk op de kaart. Lees meer op onze <a href="/halal-restaurant-amstelveen/">halal-pagina</a>.</p>
+<h2>Kerstideeën voor elk gezelschap</h2>
+<ul>
+<li><strong>Met de familie:</strong> bestel een paar grote pizza’s om te delen en zet er een salade naast, zoals de Carpaccio Salade. Iedereen pakt wat hij lekker vindt.</li>
+<li><strong>Met collega’s of vrienden:</strong> een kerstborrel of eindejaarsdiner? Reserveer op tijd, want de decemberavonden lopen snel vol. Voor grotere groepen is er ook <a href="/catering-italiaans-restaurant-amstelveen/">catering</a>.</li>
+<li><strong>Thuis op de bank:</strong> bestel online en we <a href="/bezorgen-amstelveen/">bezorgen</a> je Italiaanse kerstmaaltijd warm aan huis in Amstelveen.</li>
+</ul>
+<h2>Tijdens de feestdagen: plan vooruit</h2>
+<p>Rond Kerst en Oud &amp; Nieuw is het extra druk. Wil je zeker zijn van een plek, <a href="/restaurant-amstelveen/">reserveer dan vooraf</a> of bestel je bezorging op tijd. De actuele openingstijden tijdens de feestdagen vind je altijd op ons Google-bedrijfsprofiel.</p>
+<h2>Tot snel bij Telepizza!</h2>
+<p>Met het hele gezin, met z’n tweeën of gewoon thuis: wij zorgen voor het eten, jij voor de gezelligheid. Namens het hele team: fijne feestdagen en buon Natale!</p>
+`,
+  },
+  {
     slug: 'beste-pizza-amstelveen',
     title: 'Waar herken je een goede pizza aan? Tips uit onze keuken',
     desc: 'Waaraan herken je een goede pizza? Over deeg, rijstijd, saus, kaas, toppings en de oven, met tips uit de keuken van Telepizza, pizza bakken sinds 1984.',

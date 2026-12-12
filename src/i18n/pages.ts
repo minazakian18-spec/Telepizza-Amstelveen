@@ -15,8 +15,8 @@ export interface SimpleCopy { title: string; desc: string; h1: string; lead: str
 export const home: Record<F, HomeCopy> = {
   en: {
     salaTitle: "A table full of atmosphere",
-    title: 'Pizza Amstelveen ★ 4.7 | Italian since 1984 | Telepizza',
-    desc: 'Family-run Italian restaurant in Amstelveen since 1984. Fresh hand-stretched pizza, pasta and grill. ★ 4.7 on Google. Book or order online.',
+    title: 'Pizza Amstelveen ★ 4.8 | Italian since 1984 | Telepizza',
+    desc: 'Family-run Italian restaurant in Amstelveen since 1984. Fresh hand-stretched pizza, pasta and grill. ★ 4.8 on Google. Book or order online.',
     h1: 'Pizza and Italian food <i>in Amstelveen</i>',
     lead: '<strong>Crispy pizzas</strong> from the oven, pasta with <strong>creamy or spicy sauces</strong>, <strong>steaks and spare ribs from the grill</strong>, shawarma and <strong>homemade tiramisu</strong> for dessert. At Telepizza, the Italian restaurant in Amstelveen on the Amsterdamseweg, you can dine in, take away or have it delivered.',
     facts: [['Since 1984', '40+ years in Amstelveen'], ['Halal meat', 'except labelled dishes'], ['Until 3:20 am', 'Friday & Saturday'], ['3 ways', 'dine in, take away, delivery']],

@@ -13,7 +13,7 @@ const T: Record<string, { title: string; reviews: string; outOf: string }> = {
 };
 const t = T[lang] ?? T.en;
 const fmt = (n: number) => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
-// Sterren gevuld naar verhouding: 4,7 van 5 en 9 van 10 worden 94% en 90%.
+// Sterren gevuld naar verhouding: 4,8 van 5 en 9 van 10 worden 96% en 90%.
 const pct = (p: { score: string; max: string }) => Math.round(parseFloat(p.score.replace(',', '.')) / parseFloat(p.max) * 100);
 ---
 <div class="rb">
