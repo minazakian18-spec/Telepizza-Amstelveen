@@ -62,6 +62,12 @@ restaurant.sameAs = [...site.sameAs, site.googleReviewsUrl, site.orderUrl, site.
 if (site.hours.length) restaurant.openingHoursSpecification = site.hours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.open, closes: h.close }));
 
 const all = [{ name: t.home, path: pathFor(lang, 'home') }, ...crumbs];
+if (site.specialHours.length) restaurant.specialOpeningHoursSpecification = site.specialHours.map(s => {
+  const next = new Date(s.date + 'T12:00:00Z'); next.setUTCDate(next.getUTCDate() + 1);
+  const end = s.close && s.close < '12:00' ? next.toISOString().slice(0, 10) : s.date;
+  return s.closed ? { '@type': 'OpeningHoursSpecification', validFrom: s.date, validThrough: s.date, opens: '00:00', closes: '00:00' }
+    : { '@type': 'OpeningHoursSpecification', validFrom: s.date, validThrough: end, opens: s.open, closes: s.close };
+});
 const breadcrumb = crumbs.length ? {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.path, site.url).href })),
@@ -190,7 +196,7 @@ const phoneIco = 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.
       <a href={'tel:' + site.phone}>{site.phoneDisplay}</a><br />
       <a href={'mailto:' + site.email}>{site.email}</a><br />
       <a href={site.mapsUrl}>{t.route}</a></p></div>
-    <div><h2>{t.hours}</h2><p>{t.closedMon}<br />{site.hours.map(h => <span>{t.days[h.day as keyof typeof t.days]}: {h.open}–{h.close}<br /></span>)}</p></div>
+    <div><h2>{t.hours}</h2>{site.specialHours.map(s => <p class="special-day" data-until={s.date} style="margin:0 0 8px;font-weight:700">{s.label}: {s.closed ? 'gesloten' : `open ${s.open}–${s.close}`}</p>)}<script is:inline>document.querySelectorAll('.special-day').forEach(function(e){var d=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Amsterdam'}).format(new Date());if(d>e.dataset.until)e.remove()})</script><p>{t.closedMon}<br />{site.hours.map(h => <span>{t.days[h.day as keyof typeof t.days]}: {h.open}–{h.close}<br /></span>)}</p></div>
     {lang === 'nl' && <div><h2>Lees ook</h2><ul class="one">{articles.slice(0, 8).map(a => <li><a href={`/blog/${a.slug}/`}>{a.title}</a></li>)}<li><a href="/blog/">Alle artikelen</a></li></ul></div>}
     <div><h2>{t.discover}</h2>{lang !== 'nl' ? <ul>{(['home', 'menu', 'catering', 'about', 'contact'] as PageKey[]).map(k => <li><a href={pathFor(lang, k)}>{t.nav[k]}</a></li>)}</ul> : <ul>
       <li><a href="/menu-italiaans-restaurant-amstelveen/">Menu</a></li>

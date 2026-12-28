@@ -14,14 +14,14 @@ const T: Record<string, { open: string; closed: string; fallback: string }> = {
 };
 const t = T[lang] ?? T.en;
 const close = Object.fromEntries(site.hours.map(h => [h.schema, h.close]));
+const special = Object.fromEntries(site.specialHours.map(s => [s.date, s.closed ? '' : s.close]));
 ---
-<p class="open-today" data-open={t.open} data-closed={t.closed} data-close={JSON.stringify(close)}><span class="dot" aria-hidden="true"></span><span class="ot">{t.fallback}</span></p>
+<p class="open-today" data-open={t.open} data-closed={t.closed} data-close={JSON.stringify(close)} data-special={JSON.stringify(special)}><span class="dot" aria-hidden="true"></span><span class="ot">{t.fallback}</span></p>
 <script is:inline>(function(){document.querySelectorAll('.open-today').forEach(function(p){
-  var c=JSON.parse(p.dataset.close),now=new Date(),f=function(o){return new Intl.DateTimeFormat('en-GB',Object.assign({timeZone:'Europe/Amsterdam'},o)).format(now)};
-  var day=f({weekday:'long'}),hm=f({hour:'2-digit',minute:'2-digit',hour12:false});
-  var days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  if(hm<'06:00'){var prev=days[(days.indexOf(day)+6)%7];if(c[prev]&&hm<c[prev]){day=prev}}
-  var t=c[day];p.querySelector('.ot').textContent=t?p.dataset.open+' '+t:p.dataset.closed;p.classList.toggle('closed',!t)})})();</script>
+  var c=JSON.parse(p.dataset.close),sp=JSON.parse(p.dataset.special||'{}'),now=new Date(),f=function(o,d){return new Intl.DateTimeFormat('en-CA',Object.assign({timeZone:'Europe/Amsterdam'},o)).format(d||now)};
+  var cl=function(d){var iso=f({year:'numeric',month:'2-digit',day:'2-digit'},d);if(iso in sp)return sp[iso];return c[new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Amsterdam',weekday:'long'}).format(d)]};
+  var hm=f({hour:'2-digit',minute:'2-digit',hour12:false}).replace(/^24/,'00'),t=cl(now);
+  if(hm<'06:00'){var y=cl(new Date(now.getTime()-864e5));if(y&&y<'12:00'&&hm<y)t=y}p.querySelector('.ot').textContent=t?p.dataset.open+' '+t:p.dataset.closed;p.classList.toggle('closed',!t)})})();</script>
 <style>
   .open-today{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font:700 .9rem/1.2 var(--sans)}
   .open-today .dot{width:9px;height:9px;border-radius:50%;background:#2fb55d;box-shadow:0 0 0 3px rgba(47,181,93,.25)}

@@ -81,6 +81,11 @@ export const site = {
     { day: 'Zaterdag', schema: 'Saturday', open: '14:45', close: '03:20' },
     { day: 'Zondag', schema: 'Sunday', open: '14:45', close: '02:15' },
   ] as { day: string; schema: string; open: string; close: string }[],
+  // Afwijkende dagen (feestdagen, extra open). date = de dag waarop je opengaat (JJJJ-MM-DD).
+  // closed: true = die dag dicht. Oude datums mogen blijven staan; ze worden vanzelf niet meer getoond.
+  specialHours: [
+    { date: '2026-12-28', label: 'Maandag 28 december', open: '14:45', close: '01:00' },
+  ] as { date: string; label: string; open?: string; close?: string; closed?: boolean }[],
   // Google-score volgens het Google Bedrijfsprofiel (12 december 2026: 4,8, bijna 1.500 reviews).
   // TODO-CONTROLEREN: actuele aantal reviews. Dit getal wordt overal op de site gebruikt.
   rating: { label: 'Excellent', value: 4.8, count: 1426 },
