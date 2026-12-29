@@ -88,7 +88,7 @@ export const site = {
   ] as { date: string; label: string; open?: string; close?: string; closed?: boolean }[],
   // Google-score volgens het Google Bedrijfsprofiel (12 december 2026: 4,8, bijna 1.500 reviews).
   // TODO-CONTROLEREN: actuele aantal reviews. Dit getal wordt overal op de site gebruikt.
-  rating: { label: 'Excellent', value: 4.8, count: 1426 },
+  rating: { label: 'Excellent', value: 4.8, count: 1524 },
   googleReviewsUrl: 'https://www.google.com/maps/place/Restaurant+Telepizza/@52.3169572,4.857271,17z',
   // Echte Google-reviews (Google Maps en de huidige site), nieuwste eerst.
   reviews: [
