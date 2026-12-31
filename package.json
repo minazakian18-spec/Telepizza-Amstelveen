@@ -7,7 +7,7 @@
     "build": "astro build && node scripts/build-sitemap.mjs",
     "preview": "astro preview",
     "build:preview": "npm run build && node scripts/make-preview.mjs dist dist-preview /Telepizza-Amstelveen",
-    "photos": "node scripts/menu-photos.mjs",
+    "photos": "node scripts/menu-photos.mjs && node scripts/plates.mjs",
     "check": "node scripts/check-site.cjs dist && node scripts/check-glued.cjs dist && node scripts/check-keywords.cjs dist"
   },
   "dependencies": {

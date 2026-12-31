@@ -1,133 +1,123 @@
 /* Homepage (alle talen) */
+
 /* Hero: foto's die rustig in elkaar overlopen, over de hele breedte */
 .hero{position:relative;height:min(92svh,900px);min-height:520px;overflow:hidden;background:var(--ink)}
 .hero .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .hero .slide:first-of-type{opacity:1}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),transparent 28%,rgba(0,0,0,.25) 52%,rgba(0,0,0,.78) 100%)}
-.hero .tagline{position:absolute;z-index:1;left:0;right:0;bottom:40px;text-align:center;color:#fff;font:900 clamp(1rem,2vw,1.3rem)/1 var(--head);letter-spacing:.2em;text-transform:uppercase}
-/* Intro met grote kop en stempels */
-.intro{display:grid;gap:40px;padding-top:90px;padding-bottom:110px}
-@media(min-width:1000px){.intro{grid-template-columns:1fr 300px;align-items:start}}
-.intro h1{margin:0}
-.stamps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;justify-items:center}
-.stamp{display:grid;place-items:center;text-align:center;width:130px;height:130px;border-radius:50%;border:3px solid var(--ink);font:900 1.05rem/1 var(--head);text-transform:uppercase;padding:12px;transform:rotate(-8deg)}
-.stamp small{display:block;font:800 .62rem/1.2 var(--head);letter-spacing:.06em;margin-top:6px}
-.stamp:nth-child(2){background:var(--red);border-color:var(--red);color:#fff;transform:rotate(6deg)}
-.stamp:nth-child(3){background:var(--ink);color:var(--bg);transform:rotate(4deg)}
-.stamp:nth-child(4){transform:rotate(-4deg)}
-.intro .txt{max-width:640px;margin-top:40px}
-.intro .txt p{font-size:1.2rem;color:var(--ink)}
-/* Foto over de hele breedte */
-.full{display:block;width:100%;height:min(80vh,820px);object-fit:cover}
-/* Overlappend tekstblok op crème-2 */
-.overlap{background:var(--bg2);padding:110px 0}
-.overlap .box{max-width:760px}
-/* Scrollende band met grote woorden over foto's */
-.marq{position:relative;height:520px;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr)}
-.marq img{width:100%;height:100%;object-fit:cover}
-.marq .words{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;width:max-content;animation:run 40s linear infinite}
-.marq .words span{font:900 clamp(4rem,11vw,9rem)/1 var(--head);text-transform:uppercase;color:#fff;white-space:nowrap;padding-right:60px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
-@keyframes run{to{transform:translate(-50%,-50%)}}
-@media(max-width:700px){.marq{grid-template-columns:1fr}.marq img:not(:first-child){display:none}}
-/* Benvenuti: foto met tekstkaart eroverheen */
-.welcome{position:relative}
-.welcome .full{height:min(90vh,860px)}
-@media(min-width:900px){
-  .welcome{display:grid;grid-template-columns:minmax(0,420px) minmax(0,560px);justify-content:center;align-items:center;gap:56px;padding:88px 32px;background:var(--ink)}
-  .welcome .full{width:100%;height:auto;aspect-ratio:9/16;max-height:78vh;object-fit:cover;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-  .welcome .card2{margin:0;max-width:none;border:0;border-radius:20px}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.3) 13%,transparent 30%,transparent 46%,rgba(10,6,4,.82) 100%)}
+.hero .tagline{position:absolute;z-index:1;left:18px;right:18px;bottom:52px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#fff}
+.hero .tl{font:900 clamp(1rem,2.1vw,1.55rem)/1.1 var(--head);letter-spacing:.13em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero-btns{justify-content:center;margin-top:22px}
+.hero-btns .btn:not(.primary){color:#fff;border-color:#fff;background:rgba(0,0,0,.25)}
+.hero-btns .btn:not(.primary):hover{background:#fff;color:var(--ink)}
+.hero .open-today{margin-top:20px;font-size:1rem;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+@media(max-width:600px){
+  .hero{height:82svh}
+  .hero .tagline{bottom:28px}
+  .hero .tl{letter-spacing:.08em}
+  .hero-btns{width:100%;gap:10px}
+  .hero-btns .btn{flex:1 1 auto;min-height:48px;padding:10px;font-size:.74rem;letter-spacing:.01em;white-space:nowrap}
 }
-.welcome .card2{position:relative;margin:-160px auto 0;max-width:820px;background:var(--bg);padding:56px 48px;border:2px solid var(--ink)}
-@media(max-width:700px){.welcome .card2{margin:-80px 12px 0;padding:36px 22px}}
-/* Team in zwart-wit */
-.team{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-.team figure{margin:0}
-.team img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) contrast(1.05)}
-.team figcaption{padding-top:12px}
-.team figcaption b{display:block;font:900 1.4rem/1 var(--head);text-transform:uppercase}
-.team figcaption span{font-size:.95rem;color:var(--muted)}
-/* Journal / blog */
-.journal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:2px solid var(--ink)}
-.journal a{display:block;padding:28px 28px 34px 0;text-decoration:none;border-bottom:2px solid var(--ink)}
-@media(min-width:960px){.journal a{padding:28px 28px 34px}.journal a+a{border-inline-start:2px solid var(--ink)}.journal a:first-child{padding-inline-start:0}}
-.journal img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
-.journal small{display:block;margin-top:16px;font:800 .72rem/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:#a81c13}
-.journal h3{margin-top:10px;font-size:1.4rem}
-.journal a:hover h3{color:var(--red)}
-/* Instagram-raster */
-.insta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-@media(min-width:900px){.insta{grid-template-columns:repeat(6,1fr)}}
-.insta img{width:100%;aspect-ratio:1/1;object-fit:cover}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:44px}
-.head h2{margin:0}
-/* Gelegenheden */
-.occ{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border-top:2px solid var(--ink)}
-.occ>div{padding:30px 28px 34px 0;border-bottom:2px solid var(--ink)}
-@media(min-width:960px){.occ>div+div{padding-inline-start:28px;border-inline-start:2px solid var(--ink)}}
-.occ .n{font:900 2.4rem/1 var(--head);color:var(--red)}
-.occ h3{margin:0 0 10px}
-/* SEO-tekst */
-.seo{columns:1;column-gap:64px}
-@media(min-width:900px){.seo{columns:2}}
-.seo h3{margin-top:0;break-after:avoid}
-.seo p{break-inside:avoid-column}
-.press img{width:100%;height:auto}
-.split{display:grid;gap:56px;align-items:center}
-@media(min-width:900px){.split{grid-template-columns:1fr 1fr}}
-[dir=rtl] .marq .words{direction:ltr}
-@media(prefers-reduced-motion:reduce){.hero .slide{animation:none}.hero .slide:not(:first-child){display:none}.marq .words{animation:none}}
+/* kleine gevelfoto op brede schermen niet uitrekken */
+@media(min-width:901px){.hero .slide.small{object-fit:contain;background:#141414}}
+@media(prefers-reduced-motion:reduce){.hero .slide{animation:none}.hero .slide:not(:first-child){display:none}}
 
+/* Beoordelingen direct onder de foto */
+.trust{padding:20px 0;background:var(--ink)}
+.trust .facts-line{display:flex;justify-content:center;gap:6px 22px;margin:14px auto 0;max-width:none;color:#e6d8c4;font:600 .95rem/1.3 var(--sans)}
 
-/* vertrouwensbalk: Google-score en kernpunten bovenaan, vooral op mobiel */
-.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;padding:16px 18px;background:var(--ink);color:#fff;text-decoration:none;font:700 .85rem/1.3 var(--sans)}
-.trust b{font:900 .95rem/1 var(--head);text-transform:uppercase;color:var(--gold);margin-inline-end:4px}
-.trust .g b{color:#fff}
-@media(max-width:600px){.trust{justify-content:flex-start;gap:6px 16px;font-size:.8rem}.trust .g{flex-basis:100%;font-size:.95rem}}
-video.full{background:var(--ink)}
-@media(max-width:600px){.hero{height:82svh;min-height:520px}}
+/* Intro: tekst links, de pizza van de zaak schuift half op de donkere tafel eronder */
+.intro{position:relative;z-index:2;overflow-x:clip}
+.intro .wrap{position:relative;padding-top:clamp(48px,7vw,96px)}
+.intro h1{margin:0;font-size:clamp(1.9rem,10.2vw,4.5rem)}
+.intro h1 i{display:block}
+.lead-eat{margin:26px 0 0;font-size:1.2rem;line-height:1.75;color:var(--ink)}
+.lead-eat strong{font:400 1.7em/1 var(--script);letter-spacing:.015em;color:var(--red);padding:0 .06em}
+.bord{display:block;height:auto;aspect-ratio:1200/1036;border-radius:0!important;filter:drop-shadow(0 26px 24px rgba(30,14,6,.42))}
+@media(max-width:999px){.bord{width:min(112%,640px);max-width:none;margin:30px 0 -72px 2%}.tafel{padding-top:124px!important}}
+@media(max-width:600px){.lead-eat strong{font-size:1.5em}}
+@media(min-width:1000px){
+  .intro .wrap{min-height:660px;padding-bottom:104px;display:flex;align-items:center}
+  .intro h1{font-size:clamp(3.3rem,5.5vw,4.6rem)}
+  .intro .txt{width:min(610px,50%)}
+  .bord{position:absolute;width:min(60vw,900px);max-width:none;inset-inline-start:calc(50% + 40px);bottom:-84px}
+}
+/* De pizza wordt één keer aan tafel gebracht terwijl je erheen scrolt */
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+  .bord{animation:serveer linear both;animation-timeline:view();animation-range:entry 0% entry 90%}
+  @keyframes serveer{from{transform:translateX(16%) rotate(5deg)}to{transform:none}}
+}}
+[dir=rtl] .bord{animation:none}
+.tafel-m{max-width:none;margin:52px 0 0;text-align:center}
 
-/* reviewlogo's direct onder de slideshow */
-.trust{display:block;padding:18px 0 20px;background:var(--ink)}
-.trust .facts-line{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:12px auto 0;max-width:none;color:#f1e3cf;font:800 .78rem/1.3 var(--head);letter-spacing:.08em;text-transform:uppercase}
-.trust .facts-line{margin-top:14px;letter-spacing:.14em;color:#cdbfae}
-/* hero: slogan in neon */
-.hero .tagline{bottom:56px}
-/* persoonlijk welkom */
-.hello{padding:20px 0 100px}
-.hello .wrap{display:grid;gap:40px;align-items:center}
-@media(min-width:900px){.hello .wrap{grid-template-columns:1.3fr 1fr}}
-.note{background:#fffaf2;padding:40px 36px;border-radius:6px;box-shadow:0 18px 40px rgba(74,46,30,.15);transform:rotate(-1deg);position:relative}
+/* Persoonlijk welkom: briefje met stempel, daarnaast foto's */
+.hello{padding:clamp(72px,9vw,120px) 0;overflow-x:clip}
+.hello .wrap{display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.hello .wrap{grid-template-columns:1.15fr 1fr;gap:64px}}
+.note{position:relative;padding:44px 40px 40px;background:#fffaf2;border-radius:4px;box-shadow:0 18px 40px rgba(74,46,30,.16);transform:rotate(-1deg)}
 .note::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-3deg);background:rgba(214,43,32,.25)}
-.note .script{font:400 clamp(2.2rem,5vw,3.2rem)/1.05 var(--script);color:var(--red);margin:0 0 16px}
-.note p{color:var(--ink);font-size:1.08rem}
-.note .sign{font:400 1.8rem/1 var(--script);color:var(--ink);margin-top:18px}
-.swipe{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;padding:6px 2px 18px;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+.note p{color:var(--ink);font-size:1.05rem;margin:0 0 14px}
+.note .script{font:400 clamp(2.2rem,4.6vw,3.2rem)/1.05 var(--script);color:var(--red);margin:0 0 18px;padding-inline-end:84px}
+.note .sign{font:400 1.8rem/1 var(--script);margin:22px 0 0}
+.note .seal{position:absolute;inset-inline-end:-14px;top:-34px;display:grid;place-items:center;align-content:center;width:118px;height:118px;border-radius:50%;border:3px solid var(--red);outline:1.5px solid var(--red);outline-offset:-10px;background:#fffaf2;color:var(--red2);text-align:center;transform:rotate(11deg)}
+.note .seal span{font:800 .62rem/1.1 var(--head);letter-spacing:.1em;text-transform:uppercase}
+.note .seal b{font:900 1.75rem/1 var(--head);margin:3px 0}
+@media(max-width:600px){.note{padding:36px 24px 30px}.note .seal{width:98px;height:98px;inset-inline-end:-6px;top:-30px}.note .seal b{font-size:1.4rem}.note .seal span{font-size:.54rem}}
+.swipe{display:flex;gap:16px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;min-width:0;padding:6px 0 26px}
 .swipe::-webkit-scrollbar{display:none}
 /* Scroll-snap pas na het laden (klasse .snap op html): snap bij de eerste weergave telt in Chrome als scrollen en blokkeert de LCP-meting. */
 html.snap .swipe{scroll-snap-type:x mandatory}
-.swipe img{flex:0 0 78%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:18px;scroll-snap-align:start;box-shadow:0 14px 30px rgba(74,46,30,.18)}
-@media(min-width:900px){.swipe img{flex-basis:72%}}
+.swipe img{flex:0 0 74%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;scroll-snap-align:start;box-shadow:0 12px 22px rgba(74,46,30,.2)}
+@media(max-width:899px){.swipe{margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}}
+@media(min-width:900px){.swipe{margin-inline-end:calc((min(100vw,1240px) - 100vw)/2 - 40px)}.swipe img{flex-basis:360px}}
 
-.hero .tagline{display:flex;flex-direction:column;align-items:center;gap:6px}
-.hero-btns{justify-content:center;margin-top:18px}
-.hero-btns .btn:not(.primary){color:#fff;border-color:#fff;background:rgba(0,0,0,.25)}
-@media(max-width:600px){.hero .tagline{bottom:28px}.hero-btns{gap:8px}.hero-btns .btn{min-height:44px;padding:10px 16px;font-size:.75rem}}
+/* Benvenuti: video naast tekst, op zwart */
+.welcome{background:var(--ink);color:var(--bg)}
+.welcome .full{width:100%;aspect-ratio:4/5;object-fit:cover;background:#221a15}
+.welcome .card2{padding:44px 18px 64px}
+.welcome h2{font-size:clamp(2rem,4.2vw,3.5rem);margin:0 0 20px}
+.welcome p{color:#d9cdbd}
+.welcome .eyebrow{color:#ff7a5c;text-shadow:0 0 12px rgba(255,90,60,.55)}
+.welcome .btn:not(.primary):hover{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+@media(min-width:900px){
+  .welcome{display:grid;grid-template-columns:minmax(0,400px) minmax(0,600px);justify-content:center;align-items:center;gap:clamp(40px,7vw,96px);padding:96px 40px}
+  .welcome .full{aspect-ratio:9/14;border-radius:18px}
+  .welcome .card2{padding:0}
+}
 
-/* kleine gevelfoto (± 400 px) op brede schermen niet uitrekken */
-@media(min-width:901px){.hero .slide.small{object-fit:contain;background:#141414}}
-/* mobiel: insta-polaroids vierkant en compacter i.p.v. smal en hoog */
-@media(max-width:899px){.insta{gap:10px}.insta a{padding:5px 5px 8px}.insta img{height:auto;aspect-ratio:1/1}}
-/* Zegel "sinds 1984" in de donkere balk */
-.heritage{display:flex;align-items:center;justify-content:center;gap:18px;max-width:720px;margin:6px auto 22px;color:#f1e3cf}
-.heritage .seal{flex:none;display:grid;place-items:center;align-content:center;width:96px;height:96px;border-radius:50%;border:2px solid var(--gold);outline:1px solid rgba(242,181,58,.45);outline-offset:4px;text-align:center;color:var(--gold)}
-.heritage .seal span{font:800 .58rem/1.1 var(--head);letter-spacing:.2em;text-transform:uppercase}
-.heritage .seal b{font:900 1.65rem/1 var(--head);color:#fff;margin:3px 0}
-.heritage p{margin:0;max-width:420px;font-size:.95rem;line-height:1.45;color:#e9dccb}
-.heritage strong{display:block;font:900 1.05rem/1.2 var(--head);color:#fff;letter-spacing:.04em}
-@media(max-width:520px){.heritage{gap:14px}.heritage .seal{width:82px;height:82px}.heritage .seal b{font-size:1.4rem}.heritage p{font-size:.88rem}}
-/* Intro zonder stempels: één kolom, compacter */
-@media(min-width:1000px){.intro{grid-template-columns:1fr;padding-bottom:80px}}
-.heritage-band{padding:34px 0 18px}
-.lead-eat strong{font:400 1.7em/1 var(--script);letter-spacing:.015em;color:var(--red);text-shadow:0 0 8px rgba(255,75,43,.28);padding:0 .06em}
-.lead-eat{line-height:1.75}
-@media(max-width:600px){.lead-eat strong{font-size:1.5em}}
+/* Gelegenheden: foto met korte tekst */
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:40px}
+.head h2{margin:0}
+.occ{display:grid;gap:28px}
+.occ>div{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center}
+.occ img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.occ h3{margin:0 0 6px}
+.occ p{margin:0;font-size:1rem;line-height:1.5}
+@media(min-width:760px){.occ{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.occ{grid-template-columns:repeat(var(--n),1fr);gap:28px}.occ>div{display:block}.occ img{margin-bottom:20px}.occ h3{margin-bottom:8px}}
+
+/* Instagram: polaroids */
+.insta{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.insta a{padding:6px 6px 16px}
+.insta img{width:100%;aspect-ratio:1/1;object-fit:cover}
+@media(min-width:900px){.insta{grid-template-columns:repeat(6,1fr);gap:16px}.insta a{padding:9px 9px 30px}}
+.press{margin:36px 0 0}
+
+/* Verhalen */
+.journal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 28px}
+.journal a{display:block;text-decoration:none}
+.journal img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.journal small{display:block;margin-top:16px;font:600 .92rem/1.2 var(--sans);color:#a81c13}
+.journal h3{margin-top:8px;font-size:1.35rem}
+.journal a:hover h3{color:var(--red)}
+@media(max-width:700px){.journal{gap:22px}.journal a{display:grid;grid-template-columns:128px 1fr;column-gap:16px;align-content:center}.journal img{grid-row:1/3;aspect-ratio:1/1}.journal small{margin:0;align-self:end}.journal h3{font-size:1.05rem;margin-top:6px}}
+
+/* Uitleg in twee kolommen */
+.sec.alt+.waarom{padding-top:0}
+.seo{column-gap:64px;margin-top:32px}
+@media(min-width:900px){.seo{columns:2}}
+.seo.prose h3{margin:0 0 6px;break-after:avoid;font-size:1.2rem}
+.seo p{margin:0 0 26px;font-size:1.02rem;break-inside:avoid-column}
+
+/* Vragen: kop links, antwoorden rechts */
+@media(min-width:1000px){.faq .wrap{display:grid;grid-template-columns:1fr 1.7fr;gap:56px}.faq h2{font-size:clamp(2rem,3.4vw,2.9rem)}}
