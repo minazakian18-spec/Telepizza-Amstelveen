@@ -296,7 +296,9 @@ main>.wrap.mh{padding-bottom:32px}
   .logo--header{grid-row:1}
   .hide-s{display:inline-flex!important}
   .mbar a.o{display:none} /* reserveren staat hier al vast in de kop */
-  .mbar a:not(.o){background:var(--ink);color:var(--bg)}
+  .mbar a:not(.o){background:var(--ink);color:var(--bg);border-color:var(--bg)}
   .mbar a:not(.o):hover{background:var(--red);border-color:var(--red);color:#fff}
   .top .btn.primary.sm{font-size:.76rem}
 }
+
+@media(max-width:699px){.mbar a{white-space:nowrap;letter-spacing:.01em;font-size:.74rem;padding-inline:10px}}
