@@ -9,7 +9,8 @@ const others = wijken.filter(o => o.slug !== w.slug);
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: w.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
 <Base title={`Pizza bezorgen ${w.name} | Telepizza Amstelveen`} description={`Pizza bestellen in ${w.name}? Telepizza bezorgt vers bereide pizza, pasta en grill. Bestel online of haal af aan de Amsterdamseweg 452.`} crumbs={[{ name: 'Bezorgen', path: '/bezorgen-amstelveen/' }, { name: w.name, path: `/bezorgen-amstelveen/${w.slug}/` }]} schema={[faqLd]}>
-<div class="wrap" style="padding-top:24px;padding-bottom:72px;max-width:860px">
+<div class="wrap tekst">
+<img class="zij" src="/images/ph/bord-pizza-sm.webp" srcset="/images/ph/bord-pizza-sm.webp 520w, /images/ph/bord-pizza-md.webp 840w" sizes="480px" alt="" width="1200" height="1036" loading="lazy" decoding="async" />
 <p class="eyebrow">Bezorgen &amp; afhalen</p>
 <h1>Pizza bezorgen {loc}</h1>
 {/* TODO-CONTROLEREN: valt de wijk binnen het bezorggebied in Sitedish? (Oude Dorp, Bovenkerk: w.todo) */}

@@ -15,8 +15,9 @@ a{color:inherit}
 /* height:auto: anders rekt het height-attribuut de foto uit zodra een aspect-ratio geldt */
 img,video{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:var(--head);font-weight:800;line-height:.92;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance;color:inherit}
-h1{font-size:clamp(2.7rem,6.6vw,5.4rem);margin:0 0 24px}
-h2{font-size:clamp(2rem,4.7vw,3.7rem);line-height:.96;margin:0 0 24px}
+h1{font-size:clamp(2.2rem,10.8vw,2.75rem);margin:0 0 24px;overflow-wrap:break-word}
+@media(min-width:420px){h1{font-size:clamp(2.75rem,5.8vw,4.5rem)}}
+h2{font-size:clamp(1.95rem,4.5vw,3.5rem);line-height:.96;margin:0 0 24px}
 h3{font-size:1.35rem;line-height:1.05;margin:0 0 6px}
 h1 i,h2 i,em.hl{font-style:normal;color:var(--red)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 18px}
@@ -87,6 +88,8 @@ main .wrap>h2,main section>h2{margin-top:56px}
 .sec .wrap>h2:first-child,.sec .wrap>.eyebrow+h2{margin-top:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;margin-top:24px;border-top:2px solid var(--ink)}
 .grid>*{border-bottom:2px solid var(--ink)}
+.sec .wrap.grid{border-top:0;margin-top:0;gap:0 40px}
+.sec .wrap.grid>*{border-bottom:0}
 .card{background:transparent;border:0;padding:30px 0}
 .grid .card{padding:30px 28px 30px 0}
 .card h2,.card h3{margin-top:0}
@@ -100,6 +103,18 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--red)}
 details[open] summary::after{content:"–"}
 main>.wrap{padding-bottom:80px}
+/* tekstpagina's: tekst links onder het kruimelpad, op brede schermen een bord ernaast */
+.tekst{padding-top:24px}
+.tekst>*{max-width:780px}
+.tekst h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:56px 0 16px}
+.tekst .zij{display:none}
+@media(min-width:1000px){
+  .tekst:has(.zij){position:relative}
+  .tekst:has(.zij)>:not(.zij){max-width:min(740px,62%)}
+  .tekst>.zij{display:block;position:absolute;top:24px;left:calc(62% + 50px);max-width:none;width:480px;border-radius:0;filter:drop-shadow(0 20px 20px rgba(30,14,6,.38))}
+  main:has(.zij){overflow-x:clip}
+}
+.sec .wrap.grid p{overflow-wrap:anywhere}
 main>.crumbs{padding-bottom:0}
 .prose p,.prose li{color:var(--muted)}
 .prose h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:1.5em 0 .55em}
@@ -128,7 +143,7 @@ html.snap .band{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.55)),url(
 footer{background:var(--ink);color:#e9dfd2;padding:80px 0 130px;font-size:.95rem}
 footer .fg{display:grid;gap:44px 48px}
 @media(min-width:700px){footer .fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1000px){footer .fg{grid-template-columns:240px minmax(0,1fr) minmax(0,.9fr) minmax(0,1.5fr)}}
+@media(min-width:1120px){footer .fg{grid-template-columns:240px minmax(0,1fr) minmax(0,.9fr) minmax(0,1.5fr)}}
 footer .lees{grid-column:1/-1}
 footer .lees ul{display:grid;gap:0 32px;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 footer h2{font:800 1rem/1.2 var(--head);letter-spacing:.06em;margin:0 0 14px;color:#fff}
@@ -280,5 +295,8 @@ main>.wrap.mh{padding-bottom:32px}
   .hcta{grid-row:1}
   .logo--header{grid-row:1}
   .hide-s{display:inline-flex!important}
+  .mbar a.o{display:none} /* reserveren staat hier al vast in de kop */
+  .mbar a:not(.o){background:var(--ink);color:var(--bg)}
+  .mbar a:not(.o):hover{background:var(--red);border-color:var(--red);color:#fff}
   .top .btn.primary.sm{font-size:.76rem}
 }
