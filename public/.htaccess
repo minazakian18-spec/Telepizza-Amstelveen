@@ -44,11 +44,18 @@ RewriteRule ^blog/wat-is-een-kapsalon/?$ /shoarma-amstelveen/ [R=301,L]
 RewriteRule ^account/?$ / [R=301,L]
 RewriteRule ^(en|de|fr|it|es|tr|ar)/account/?$ /$1/ [R=301,L]
 
+# AI-agents die om Markdown vragen (Accept: text/markdown) krijgen index.md als die bestaat
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}index.md -f
+RewriteRule ^(.*/)?$ /$1index.md [L]
+
 # Slash toevoegen aan mappen (bestaande URL's eindigen op /)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !/$
 RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
 RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+AddType "text/markdown; charset=utf-8" .md
 
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml text/xml application/xml
@@ -75,5 +82,14 @@ RewriteRule ^(.*)$ /$1/ [R=301,L]
   </FilesMatch>
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
+    Header append Vary Accept
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  </FilesMatch>
+  # Markdown is een kopie voor agents: niet los in Google
+  <FilesMatch "\.md$">
+    Header set Cache-Control "no-cache"
+    Header append Vary Accept
+    Header set X-Robots-Tag "noindex"
+    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
   </FilesMatch>
 </IfModule>

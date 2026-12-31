@@ -1,0 +1,22 @@
+---
+// WebMCP: alleen-lezen tools voor AI-agents in de browser. Zonder navigator.modelContext gebeurt er niets.
+// De gegevens (/agent-data.json) worden pas opgehaald als een agent een tool aanroept.
+---
+<script is:inline>
+  (function () {
+    var mc = navigator.modelContext; if (!mc || !mc.registerTool) return;
+    var data, get = function () { return data = data || fetch('/agent-data.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch(function (e) { data = null; throw e; }); };
+    var reply = function (v) { return { content: [{ type: 'text', text: JSON.stringify(v) }] }; };
+    var pick = function (d, keys) { var o = {}; keys.forEach(function (k) { o[k] = d[k]; }); return o; };
+    var none = { type: 'object', properties: {} };
+    [
+      { name: 'search_menu', description: 'Search the Telepizza Amstelveen menu (dish names and descriptions are in Dutch). Returns dishes with section, price in euros and whether they are not halal. Omit query to get the full menu.',
+        inputSchema: { type: 'object', properties: { query: { type: 'string', description: 'Word to look for in a dish name, description or section, e.g. "truffel" or "pasta"' } } },
+        execute: function (a) { var q = String((a && a.query) || '').trim().toLowerCase(); return get().then(function (d) { return reply(d.menu.filter(function (i) { return !q || (i.name + ' ' + (i.description || '') + ' ' + i.section).toLowerCase().indexOf(q) > -1; })); }); } },
+      { name: 'get_opening_hours', description: 'Get restaurant opening hours, exceptions and delivery hours of Telepizza Amstelveen. Closing times after midnight fall on the next day.', inputSchema: none,
+        execute: function () { return get().then(function (d) { return reply(pick(d, ['timezone', 'hours', 'specialHours', 'deliveryHours'])); }); } },
+      { name: 'get_order_and_reservation_links', description: 'Get the links to order online (delivery or pick-up) and to book a table, plus address, phone number and delivery postcodes. Does not place an order or booking.', inputSchema: none,
+        execute: function () { return get().then(function (d) { return reply(pick(d, ['name', 'address', 'phone', 'orderUrl', 'reserveUrl', 'menuUrl', 'deliveryPostcodes'])); }); } }
+    ].forEach(function (t) { t.annotations = { readOnlyHint: true }; try { mc.registerTool(t); } catch (e) {} });
+  })();
+</script>

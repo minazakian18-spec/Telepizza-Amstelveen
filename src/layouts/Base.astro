@@ -6,6 +6,8 @@ import HalalInfo from '../components/HalalInfo.astro';
 import { langs, langInfo, ui, nlt, pathFor, type Lang, type PageKey } from '../i18n/ui';
 import { articles } from '../data/articles';
 import Logo from '../components/Logo.astro';
+import WebMcp from '../components/WebMcp.astro';
+import { menuPath } from '../lib/markdown';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-600.css';
 import '@fontsource/archivo/latin-800.css';
@@ -107,6 +109,7 @@ const phoneIco = 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+{['/', menuPath].includes(Astro.url.pathname) && <link rel="alternate" type="text/markdown" href={canonical + 'index.md'} />}
 {noindex && <meta name="robots" content="noindex, follow" />}
 {site.ga4Id && <script is:inline define:vars={{ ga4: site.ga4Id, ads: site.adsId }}>
   // Google consent mode v2: standaard alles geweigerd; gtag.js wordt pas geladen na toestemming.
@@ -277,5 +280,6 @@ const phoneIco = 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.
     addEventListener('scroll', function () { if (open) place(open.p, open.b); }, { passive: true });
   })();
 </script>
+<WebMcp />
 </body>
 </html>
