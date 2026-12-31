@@ -83,13 +83,12 @@ AddType "text/markdown; charset=utf-8" .md
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
     Header append Vary Accept
-    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header set Link "</llms.txt>; rel=describedby"
   </FilesMatch>
   # Markdown is een kopie voor agents: niet los in Google
   <FilesMatch "\.md$">
     Header set Cache-Control "no-cache"
-    Header append Vary Accept
     Header set X-Robots-Tag "noindex"
-    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    Header set Link "</llms.txt>; rel=describedby"
   </FilesMatch>
 </IfModule>
