@@ -10,6 +10,46 @@ export interface Article { slug: string; title: string; desc: string; date: stri
 
 export const articles: Article[] = [
   {
+    slug: 'nieuwjaarsborrel-amstelveen',
+    title: 'Gelukkig 2027! Nieuwjaarsborrel in Amstelveen',
+    desc: 'Telepizza wenst heel Amstelveen een gelukkig 2027! Plan je nieuwjaarsborrel in ons restaurant of op kantoor, met pizza, hapjes en drankjes. Vraag het aan.',
+    date: '2027-01-01', img: '/images/blog/nieuwjaarsborrel-amstelveen.webp', imgAlt: 'Gevel van Telepizza aan de Amsterdamseweg in Amstelveen met vuurwerk en 2027 in de lucht, bewerkte foto',
+    intro: 'Namens het hele team van Telepizza: gelukkig nieuwjaar, Amstelveen! We wensen jou en iedereen om je heen een gezond, gezellig en smakelijk 2027. En omdat proosten samen leuker is, lees je hier hoe je een nieuwjaarsborrel regelt zonder zelf uren in de keuken te staan.',
+    body: `
+<h2>Bedankt voor het afgelopen jaar</h2>
+<p>Of je nu aan tafel zat, je pizza kwam afhalen of ons liet bezorgen: dankjewel. In december gingen we naar <a href="/blog/4-8-sterren-google-reviews/">4,8 sterren op Google</a>, en dat is helemaal aan jullie te danken. Als familiebedrijf zitten we al sinds 1984 aan de Amsterdamseweg, en ook in 2027 staat de oven weer voor je aan.</p>
+<h2>Een nieuwjaarsborrel in Amstelveen: bij ons of op locatie</h2>
+<p>Januari is de maand om het jaar samen te beginnen: met collega’s, de sportclub, de buren of de familie. Je kunt dat op twee manieren doen.</p>
+<ul>
+<li><strong>In ons restaurant:</strong> schuif aan onder de neon en de plantenwand, met pizza om te delen en een drankje erbij. Wij doen de afwas. <a href="/restaurant-amstelveen/">Reserveer een tafel</a> of bel ons als je met een grotere groep komt.</li>
+<li><strong>Op kantoor, in de kantine of thuis:</strong> wij verzorgen het eten op locatie in Amstelveen, Buitenveldert en op de Zuidas. Bekijk de mogelijkheden voor <a href="/catering-italiaans-restaurant-amstelveen/">catering in Amstelveen</a>.</li>
+</ul>
+<h2>Wat zet je op tafel?</h2>
+<p>Op een borrel wil je eten dat makkelijk te delen is. Deze combinatie werkt goed:</p>
+<ul>
+<li><strong>Om mee te beginnen:</strong> bruschetta, focaccia, stokbrood met kruidenboter en bitterballen.</li>
+<li><strong>Als hoofdrol:</strong> verschillende <a href="/pizza-amstelveen/">pizza’s</a> in punten gesneden. Neem een paar klassiekers zoals margherita en salami, en een paar specials zoals de Telepizza of de Popeye Speciale.</li>
+<li><strong>Voor de grote trek:</strong> een schaal lasagna of <a href="/pasta-amstelveen/">pasta</a> uit de oven.</li>
+<li><strong>Iets fris ernaast:</strong> caprese met tomaat en mozzarella, of een groene salade.</li>
+<li><strong>Zoet afsluiten:</strong> tiramisu.</li>
+</ul>
+<p>Alle gerechten en prijzen staan op onze <a href="/menu-italiaans-restaurant-amstelveen/">menukaart</a>.</p>
+<h2>Iedereen kan mee-eten</h2>
+<p>In een grote groep zijn er altijd verschillende wensen. We werken met halal vlees, en de paar gerechten met varkensvlees staan duidelijk op de kaart. Meer weten? Kijk op onze <a href="/halal-restaurant-amstelveen/">halal-pagina</a>. Ook voor vegetariërs is er genoeg te kiezen, zie onze tips voor <a href="/blog/vegetarisch-eten-amstelveen/">vegetarisch eten</a>. Geef allergieën altijd vooraf aan ons door.</p>
+<h2>Proosten met een eigen bar</h2>
+<p>Wil je er echt een feest van maken? Met onze mobiele barservice brengen we cocktails, mocktails, speciaalbier en frisdrank naar jouw locatie, met ervaren personeel erbij. Met mocktails proost ook iedereen mee die in januari geen alcohol drinkt.</p>
+<h2>Zo regel je het in drie stappen</h2>
+<ol>
+<li><strong>Kies een datum en tel je gasten.</strong> Een schatting is genoeg om te beginnen. Houd er rekening mee dat ons restaurant op maandag gesloten is.</li>
+<li><strong>Neem contact op.</strong> Bel <a href="tel:+31206435287">020-6435287</a> of vraag via onze <a href="/catering-italiaans-restaurant-amstelveen/">cateringpagina</a> een vrijblijvende offerte aan.</li>
+<li><strong>Stem het menu af.</strong> We denken mee over de hoeveelheden, de dieetwensen en de drankjes.</li>
+</ol>
+<p>Wacht niet te lang: hoe eerder je belt, hoe meer er mogelijk is, zeker op vrijdag en in het weekend.</p>
+<h2>Op een mooi 2027</h2>
+<p>Borrel of geen borrel, je bent het hele jaar welkom aan de Amsterdamseweg 452. Heb je vandaag geen zin om te koken? <a href="/bezorgen-amstelveen/">Laat je eten bezorgen of haal het af</a>. Buon anno, Amstelveen, en tot snel!</p>
+`,
+  },
+  {
     slug: '4-8-sterren-google-reviews',
     title: 'Dankjewel Amstelveen: Telepizza nu 4,8 sterren op Google',
     desc: 'Telepizza Amstelveen staat nu op 4,8 sterren op Google, met bijna 1.500 reviews. Lees wat gasten waarderen en hoe jij je ervaring deelt.',
