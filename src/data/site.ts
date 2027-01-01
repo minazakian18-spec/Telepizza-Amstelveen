@@ -56,9 +56,7 @@ export const site = {
   // TODO-CONTROLEREN: klopt "gratis parkeren in de buurt"?
   parkingNote: 'Parkeren kan in de buurt van het restaurant.',
   reserveUrl: 'https://widget.thefork.com/d10a03f4-2fab-4cc5-a1a6-ca3b826a931b' as string | null,
-  // Eigen reserveringen via het venster rechtsonder (src/scripts/assist.ts). Aanvragen gaan via reserveren.php naar het e-mailadres hierboven.
-  // on: false = alle reserveerknoppen gaan weer naar TheFork. TODO-CONTROLEREN: laatste tijd, grootste groep en hoe ver vooruit.
-  reservations: { on: true, last: '23:30', maxPersons: 20, daysAhead: 90 },
+  // Reserveren gaat altijd via TheFork. Het venster rechtsonder (src/scripts/assist.ts) toont hun scherm op onze eigen site.
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Telepizza+Amsterdamseweg+452+Amstelveen',
   sameAs: ['https://www.instagram.com/telepizza_nl/', 'https://www.tiktok.com/@telepizza_nl'] as string[],
   // Socials met icoon op de site. Facebook verschijnt zodra hier een link staat.
