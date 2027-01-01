@@ -1,30 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
-import OpenToday from '../components/OpenToday.astro';
 ---
 <Base page="contact" title="Contact & route | Telepizza Amstelveen, Amsterdamseweg 452" description="Adres, route en contact van Telepizza Amstelveen aan de Amsterdamseweg 452, 1181 BW Amstelveen. Plan je route of neem contact op." crumbs={[{ name: 'Contact & route', path: '/contact-route/' }]}>
-<style>
-  .ct{display:grid;gap:36px;align-items:center;padding-top:32px;padding-bottom:48px}
-  .ct h1{font-size:clamp(2.4rem,9vw,4.4rem)}
-  .ct img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;background:var(--ink)}
-  .ci3{display:grid;gap:40px 64px}
-  .ci3 h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 12px}
-  .ci3 td{padding:12px 0}
-  .ci3 td+td{text-align:end;font-weight:600;white-space:nowrap}
-  @media(min-width:900px){.ct{grid-template-columns:1.1fr 1fr;gap:64px}.ct img{aspect-ratio:5/4}.ci3{grid-template-columns:1fr 1fr}.ci3>.uren{grid-row:1/3;grid-column:2}}
-</style>
-<div class="wrap ct"><div>
+<div class="wrap">
 <h1>Contact en route</h1>
 <p class="lead">Telepizza Amstelveen<br />Amsterdamseweg 452<br />1181 BW Amstelveen</p>
-<OpenToday />
-<div class="btns"><a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Telepizza+Amsterdamseweg+452+Amstelveen" rel="noopener">Open de route in Google Maps</a><a class="btn" href="tel:+31206435287">Bel 020-6435287</a></div>
-</div><img src="/images/eigen/gevel-avond.webp" srcset="/images/eigen/gevel-avond-sm.webp 640w, /images/eigen/gevel-avond.webp 1200w" sizes="(min-width:900px) 46vw, 100vw" alt="Gevel van Telepizza aan de Amsterdamseweg 452 in Amstelveen, 's avonds" width="1200" height="1500" fetchpriority="high" /></div>
-<section class="sec alt"><div class="wrap"><div class="ci3">
-<div><h2>Bereikbaarheid</h2><p>We liggen aan de Amsterdamseweg in het noorden van Amstelveen, vlak bij de wijk Randwijck en de grens met Amsterdam.</p></div>
-<div><h2>Bellen of mailen</h2><p>Telefoon: <a href="tel:+31206435287">020-6435287</a><br />E-mail: <a href="mailto:contact.telepizza@gmail.com">contact.telepizza@gmail.com</a></p></div>
-<div class="uren"><h2>Openingstijden</h2>
-<table><tbody><tr><td>Maandag</td><td>Gesloten</td></tr><tr><td>Dinsdag t/m donderdag</td><td>14:45 – 02:00</td></tr><tr><td>Vrijdag en zaterdag</td><td>14:45 – 03:20</td></tr><tr><td>Zondag</td><td>14:45 – 02:15</td></tr></tbody></table></div>
-</div><Cta />
-</div></section>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=Telepizza+Amsterdamseweg+452+Amstelveen" rel="noopener">Open de route in Google Maps</a></p>
+<h2>Bereikbaarheid</h2><p>We liggen aan de Amsterdamseweg in het noorden van Amstelveen, vlak bij de wijk Randwijck en de grens met Amsterdam.</p>
+<h2>Bellen of mailen</h2><p>Telefoon: <a href="tel:+31206435287">020-6435287</a><br />E-mail: <a href="mailto:contact.telepizza@gmail.com">contact.telepizza@gmail.com</a></p>
+<h2>Openingstijden</h2>
+<table><tbody><tr><td>Maandag</td><td>Gesloten</td></tr><tr><td>Dinsdag t/m donderdag</td><td>14:45 – 02:00</td></tr><tr><td>Vrijdag en zaterdag</td><td>14:45 – 03:20</td></tr><tr><td>Zondag</td><td>14:45 – 02:15</td></tr></tbody></table>
+<Cta />
+</div>
 </Base>
