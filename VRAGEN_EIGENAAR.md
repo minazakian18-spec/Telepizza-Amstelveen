@@ -60,5 +60,6 @@ Op de site staan twee neonteksten: "Hotter than your ex" en "Feed me steak and t
 - Stopt TheFork, of blijft het ernaast bestaan? Bij twee systemen kan een tafel dubbel geboekt worden.
 - Tot welke tijd kun je reserveren (nu 23:30), tot hoeveel personen (nu 20) en hoe ver vooruit (nu 90 dagen)?
 - Hoe lang bewaren jullie reserveringsmails?
-- Wat is het webadres van Mafix? Dan kan de vermelding een link worden.
+- (Klaar) Mafix linkt naar https://mafix.nl/.
 - Op de foto van het Hamburger Menu (ook in de bestelwinkel) ligt bacon, maar het gerecht heeft geen label 'Niet halal'. Klopt de foto of het label?
+- Google toont op vrijdag als sluitingstijd 03:30, de website 03:20. Welke tijd klopt?

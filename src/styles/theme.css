@@ -305,3 +305,9 @@ main>.wrap.mh{padding-bottom:32px}
 footer .mafix{margin-top:6px}
 .mbar .kort{display:none}
 @media(max-width:767px){.mbar .lang{display:none}.mbar .kort{display:inline}.mbar a{min-width:0}}
+
+/* Reserveren staat altijd rechtsonder klaar, ook bovenaan de pagina en onderaan bij de voet. Bestellen komt erbij na het scrollen. */
+.mbar.late:not(.show) a.o,.mbar.away a.o{opacity:1;visibility:visible;pointer-events:auto}
+.mbar.late:not(.show) a:not(.o),.mbar.away a:not(.o){display:none}
+@media(max-width:767px){.mbar.late:not(.show),.mbar.away{justify-content:flex-end}.mbar.late:not(.show) a.o,.mbar.away a.o{flex:none;padding:0 20px;margin-inline-start:auto}.mbar.late:not(.show) .vraag,.mbar.away .vraag{margin-inline-start:0}}
+footer .mafix a{font-weight:700}

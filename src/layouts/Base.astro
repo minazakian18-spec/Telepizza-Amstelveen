@@ -61,7 +61,7 @@ if (site.email) restaurant.email = site.email;
 if (site.geo) restaurant.geo = { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng };
 if (site.foundingYear) restaurant.foundingDate = String(site.foundingYear);
 restaurant.acceptsReservations = true;
-restaurant.sameAs = [...site.sameAs, site.googleReviewsUrl, site.orderUrl, site.social.facebook].filter(Boolean);
+restaurant.sameAs = [...site.sameAs, site.googlePlaceUrl, site.orderUrl, site.social.facebook].filter(Boolean);
 // TODO-CONTROLEREN: paymentAccepted en currenciesAccepted alleen toevoegen als bekend.
 if (site.hours.length) restaurant.openingHoursSpecification = site.hours.map(h => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schema, opens: h.open, closes: h.close }));
 
@@ -217,7 +217,7 @@ const phoneIco = 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.
   {lang === 'nl' && <p class="legal wijk-links">Wij bezorgen in: {['stadshart', 'zuidas', 'buitenveldert', 'westwijk', 'elsrijk', 'randwijck', 'oude-dorp', 'keizer-karelpark', 'bankras-kostverloren', 'bovenkerk'].map((s, i) => { const w = wijken.find(x => x.slug === s)!; return <>{i > 0 && ' · '}<a href={`/bezorgen-amstelveen/${s}/`}>{w.name}</a></>; })}</p>}
   <Newsletter lang={lang} variant="footer" />
   <p class="legal">© {new Date().getFullYear()} {site.name} · <a href={site.social.instagram} rel="noopener">Instagram</a> · <a href={site.social.tiktok} rel="noopener">TikTok</a>{site.social.facebook && <> · <a href={site.social.facebook} rel="noopener">Facebook</a></>} · <a href={lang === 'nl' ? site.privacyUrl : '/en/privacy/'}>{lang === 'nl' ? 'Privacy' : lang === 'de' ? 'Datenschutz' : 'Privacy'}</a></p>
-  <p class="legal mafix">{madeBy} <b>Mafix</b></p>
+  <p class="legal mafix">{madeBy} <a href="https://mafix.nl/" rel="noopener">Mafix</a></p>
 </div></footer>
 {!noPopup && <Newsletter lang={lang} variant="popup" />}
 <nav class:list={['mbar', { late: overlay }]} aria-label="Snelle acties">
@@ -245,6 +245,11 @@ const phoneIco = 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.
     load().then(m => m.open(ask ? 'ask' : 'res', from)).catch(() => { location.href = own ? res : '/contact-route/'; });
   });
   if (location.hash === '#reserveren' && res) load().then(m => m.open('res', null));
+  // Op een groot scherm komt het reserveerkaartje één keer per bezoek vanzelf tevoorschijn. Op de telefoon niet: daar zou het de pagina bedekken.
+  else if (res && matchMedia('(min-width:1000px) and (min-height:640px)').matches && !/privacy/.test(location.pathname)) {
+    let seen = false; try { seen = !!sessionStorage.getItem('tp-peek'); } catch {}
+    if (!seen) addEventListener('load', () => setTimeout(() => load().then(m => m.peek()).catch(() => {}), 1800));
+  }
 </script>
 {(site.ga4Id || site.gtmId) && <div class="consent" id="consent" hidden>
   <p>{lang === 'nl' ? 'We gebruiken cookies om te meten hoe onze website wordt gebruikt. Mag dat?' : 'We use cookies to measure how our website is used. Is that okay?'}</p>

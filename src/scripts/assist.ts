@@ -14,12 +14,12 @@ type Act = { t: string; href?: string; ask?: string; reserve?: boolean };
 type Reply = { t: string; list?: string[]; acts?: Act[] };
 
 const T = {
-  nl: { title: 'Telepizza Amstelveen', res: 'Reserveren', ask: 'Stel een vraag', close: 'Sluiten', persons: 'Personen', less: 'Eén persoon minder', more: 'Eén persoon meer', date: 'Datum', other: 'Andere datum', time: 'Tijd', closed: 'dicht', today: 'Vandaag', none: 'Voor deze dag zijn er online geen tijden meer. Kies een andere dag of bel ons.', isClosed: 'Op deze dag zijn we gesloten.', next: 'Verder', back: 'Terug', name: 'Naam', phone: 'Telefoonnummer', email: 'E-mailadres', note: 'Opmerking (niet verplicht)', noteP: 'Bijvoorbeeld: we vieren een verjaardag', send: 'Reservering aanvragen', busy: 'Bezig met versturen…', privacy: 'We gebruiken je gegevens alleen voor deze reservering.', privacyL: 'Privacy', ok: 'Je aanvraag is verstuurd', okT: 'We nemen contact met je op om je reservering te bevestigen. Pas daarna staat je tafel vast.', fail: 'Het versturen is niet gelukt. Bel ons even, dan regelen we het direct:', bad: 'Controleer de rood gemarkeerde velden.', many: 'Groter gezelschap? Bel ons:', p: 'personen', p1: 'persoon', by: 'Mede mogelijk gemaakt door', at: 'om' },
-  en: { title: 'Telepizza Amstelveen', res: 'Book a table', ask: 'Ask a question', close: 'Close', persons: 'Guests', less: 'One guest fewer', more: 'One guest more', date: 'Date', other: 'Other date', time: 'Time', closed: 'closed', today: 'Today', none: 'No more online times for this day. Pick another day or call us.', isClosed: 'We are closed on this day.', next: 'Continue', back: 'Back', name: 'Name', phone: 'Phone number', email: 'Email address', note: 'Note (optional)', noteP: 'For example: we are celebrating a birthday', send: 'Request booking', busy: 'Sending…', privacy: 'We only use your details for this booking.', privacyL: 'Privacy', ok: 'Your request has been sent', okT: 'We will contact you to confirm your booking. Your table is only final after that.', fail: 'Sending failed. Please call us and we will arrange it right away:', bad: 'Please check the fields marked in red.', many: 'Larger group? Call us:', p: 'guests', p1: 'guest', by: 'Made possible by', at: 'at' },
-  de: { title: 'Telepizza Amstelveen', res: 'Tisch reservieren', ask: '', close: 'Schließen', persons: 'Personen', less: 'Eine Person weniger', more: 'Eine Person mehr', date: 'Datum', other: 'Anderes Datum', time: 'Uhrzeit', closed: 'zu', today: 'Heute', none: 'Für diesen Tag gibt es online keine Zeiten mehr. Wählen Sie einen anderen Tag oder rufen Sie uns an.', isClosed: 'An diesem Tag haben wir geschlossen.', next: 'Weiter', back: 'Zurück', name: 'Name', phone: 'Telefonnummer', email: 'E-Mail-Adresse', note: 'Anmerkung (optional)', noteP: 'Zum Beispiel: Wir feiern einen Geburtstag', send: 'Reservierung anfragen', busy: 'Wird gesendet…', privacy: 'Wir verwenden Ihre Daten nur für diese Reservierung.', privacyL: 'Datenschutz', ok: 'Ihre Anfrage wurde gesendet', okT: 'Wir melden uns, um Ihre Reservierung zu bestätigen. Erst danach ist Ihr Tisch fest gebucht.', fail: 'Das Senden hat nicht geklappt. Bitte rufen Sie uns an:', bad: 'Bitte prüfen Sie die rot markierten Felder.', many: 'Größere Gruppe? Rufen Sie uns an:', p: 'Personen', p1: 'Person', by: 'Mit Unterstützung von', at: 'um' },
-  fr: { title: 'Telepizza Amstelveen', res: 'Réserver une table', ask: '', close: 'Fermer', persons: 'Personnes', less: 'Une personne de moins', more: 'Une personne de plus', date: 'Date', other: 'Autre date', time: 'Heure', closed: 'fermé', today: 'Aujourd’hui', none: 'Plus d’horaires en ligne pour ce jour. Choisissez un autre jour ou appelez-nous.', isClosed: 'Nous sommes fermés ce jour-là.', next: 'Continuer', back: 'Retour', name: 'Nom', phone: 'Téléphone', email: 'Adresse e-mail', note: 'Remarque (facultatif)', noteP: 'Par exemple : nous fêtons un anniversaire', send: 'Demander la réservation', busy: 'Envoi en cours…', privacy: 'Vos données servent uniquement à cette réservation.', privacyL: 'Confidentialité', ok: 'Votre demande est envoyée', okT: 'Nous vous contacterons pour confirmer votre réservation. Votre table n’est définitive qu’après cela.', fail: 'L’envoi a échoué. Appelez-nous, nous nous en occupons :', bad: 'Vérifiez les champs marqués en rouge.', many: 'Un plus grand groupe ? Appelez-nous :', p: 'personnes', p1: 'personne', by: 'Rendu possible par', at: 'à' },
-  it: { title: 'Telepizza Amstelveen', res: 'Prenota un tavolo', ask: '', close: 'Chiudi', persons: 'Persone', less: 'Una persona in meno', more: 'Una persona in più', date: 'Data', other: 'Altra data', time: 'Ora', closed: 'chiuso', today: 'Oggi', none: 'Nessun orario online per questo giorno. Scegli un altro giorno o chiamaci.', isClosed: 'In questo giorno siamo chiusi.', next: 'Continua', back: 'Indietro', name: 'Nome', phone: 'Telefono', email: 'Indirizzo e-mail', note: 'Nota (facoltativa)', noteP: 'Per esempio: festeggiamo un compleanno', send: 'Richiedi prenotazione', busy: 'Invio in corso…', privacy: 'Usiamo i tuoi dati solo per questa prenotazione.', privacyL: 'Privacy', ok: 'La tua richiesta è stata inviata', okT: 'Ti contatteremo per confermare la prenotazione. Solo dopo il tavolo è definitivo.', fail: 'Invio non riuscito. Chiamaci e ci pensiamo noi:', bad: 'Controlla i campi segnati in rosso.', many: 'Gruppo più grande? Chiamaci:', p: 'persone', p1: 'persona', by: 'Reso possibile da', at: 'alle' },
-  es: { title: 'Telepizza Amstelveen', res: 'Reservar mesa', ask: '', close: 'Cerrar', persons: 'Personas', less: 'Una persona menos', more: 'Una persona más', date: 'Fecha', other: 'Otra fecha', time: 'Hora', closed: 'cerrado', today: 'Hoy', none: 'No quedan horas en línea para este día. Elige otro día o llámanos.', isClosed: 'Este día estamos cerrados.', next: 'Continuar', back: 'Volver', name: 'Nombre', phone: 'Teléfono', email: 'Correo electrónico', note: 'Nota (opcional)', noteP: 'Por ejemplo: celebramos un cumpleaños', send: 'Solicitar reserva', busy: 'Enviando…', privacy: 'Solo usamos tus datos para esta reserva.', privacyL: 'Privacidad', ok: 'Tu solicitud se ha enviado', okT: 'Te contactaremos para confirmar la reserva. Solo entonces tu mesa es definitiva.', fail: 'No se pudo enviar. Llámanos y lo arreglamos:', bad: 'Revisa los campos marcados en rojo.', many: '¿Grupo más grande? Llámanos:', p: 'personas', p1: 'persona', by: 'Hecho posible por', at: 'a las' },
+  nl: { title2: 'Reserveer een tafel', moreT: 'Andere dag of tijd', title: 'Telepizza Amstelveen', res: 'Reserveren', ask: 'Stel een vraag', close: 'Sluiten', persons: 'Personen', less: 'Eén persoon minder', more: 'Eén persoon meer', date: 'Datum', other: 'Andere datum', time: 'Tijd', closed: 'dicht', today: 'Vandaag', none: 'Voor deze dag zijn er online geen tijden meer. Kies een andere dag of bel ons.', isClosed: 'Op deze dag zijn we gesloten.', back: 'Terug', name: 'Naam', phone: 'Telefoonnummer', email: 'E-mailadres', note: 'Opmerking (niet verplicht)', noteP: 'Bijvoorbeeld: we vieren een verjaardag', send: 'Reservering aanvragen', busy: 'Bezig met versturen…', privacy: 'We gebruiken je gegevens alleen voor deze reservering.', privacyL: 'Privacy', ok: 'Je aanvraag is verstuurd', okT: 'We nemen contact met je op om je reservering te bevestigen. Pas daarna staat je tafel vast.', fail: 'Het versturen is niet gelukt. Bel ons even, dan regelen we het direct:', bad: 'Controleer de rood gemarkeerde velden.', many: 'Groter gezelschap? Bel ons:', p: 'personen', p1: 'persoon', by: 'Mede mogelijk gemaakt door', at: 'om' },
+  en: { title2: 'Book a table', moreT: 'Other day or time', title: 'Telepizza Amstelveen', res: 'Book a table', ask: 'Ask a question', close: 'Close', persons: 'Guests', less: 'One guest fewer', more: 'One guest more', date: 'Date', other: 'Other date', time: 'Time', closed: 'closed', today: 'Today', none: 'No more online times for this day. Pick another day or call us.', isClosed: 'We are closed on this day.', back: 'Back', name: 'Name', phone: 'Phone number', email: 'Email address', note: 'Note (optional)', noteP: 'For example: we are celebrating a birthday', send: 'Request booking', busy: 'Sending…', privacy: 'We only use your details for this booking.', privacyL: 'Privacy', ok: 'Your request has been sent', okT: 'We will contact you to confirm your booking. Your table is only final after that.', fail: 'Sending failed. Please call us and we will arrange it right away:', bad: 'Please check the fields marked in red.', many: 'Larger group? Call us:', p: 'guests', p1: 'guest', by: 'Made possible by', at: 'at' },
+  de: { title2: 'Tisch reservieren', moreT: 'Anderer Tag oder andere Zeit', title: 'Telepizza Amstelveen', res: 'Tisch reservieren', ask: '', close: 'Schließen', persons: 'Personen', less: 'Eine Person weniger', more: 'Eine Person mehr', date: 'Datum', other: 'Anderes Datum', time: 'Uhrzeit', closed: 'zu', today: 'Heute', none: 'Für diesen Tag gibt es online keine Zeiten mehr. Wählen Sie einen anderen Tag oder rufen Sie uns an.', isClosed: 'An diesem Tag haben wir geschlossen.', back: 'Zurück', name: 'Name', phone: 'Telefonnummer', email: 'E-Mail-Adresse', note: 'Anmerkung (optional)', noteP: 'Zum Beispiel: Wir feiern einen Geburtstag', send: 'Reservierung anfragen', busy: 'Wird gesendet…', privacy: 'Wir verwenden Ihre Daten nur für diese Reservierung.', privacyL: 'Datenschutz', ok: 'Ihre Anfrage wurde gesendet', okT: 'Wir melden uns, um Ihre Reservierung zu bestätigen. Erst danach ist Ihr Tisch fest gebucht.', fail: 'Das Senden hat nicht geklappt. Bitte rufen Sie uns an:', bad: 'Bitte prüfen Sie die rot markierten Felder.', many: 'Größere Gruppe? Rufen Sie uns an:', p: 'Personen', p1: 'Person', by: 'Mit Unterstützung von', at: 'um' },
+  fr: { title2: 'Réserver une table', moreT: 'Autre jour ou autre heure', title: 'Telepizza Amstelveen', res: 'Réserver une table', ask: '', close: 'Fermer', persons: 'Personnes', less: 'Une personne de moins', more: 'Une personne de plus', date: 'Date', other: 'Autre date', time: 'Heure', closed: 'fermé', today: 'Aujourd’hui', none: 'Plus d’horaires en ligne pour ce jour. Choisissez un autre jour ou appelez-nous.', isClosed: 'Nous sommes fermés ce jour-là.', back: 'Retour', name: 'Nom', phone: 'Téléphone', email: 'Adresse e-mail', note: 'Remarque (facultatif)', noteP: 'Par exemple : nous fêtons un anniversaire', send: 'Demander la réservation', busy: 'Envoi en cours…', privacy: 'Vos données servent uniquement à cette réservation.', privacyL: 'Confidentialité', ok: 'Votre demande est envoyée', okT: 'Nous vous contacterons pour confirmer votre réservation. Votre table n’est définitive qu’après cela.', fail: 'L’envoi a échoué. Appelez-nous, nous nous en occupons :', bad: 'Vérifiez les champs marqués en rouge.', many: 'Un plus grand groupe ? Appelez-nous :', p: 'personnes', p1: 'personne', by: 'Rendu possible par', at: 'à' },
+  it: { title2: 'Prenota un tavolo', moreT: 'Altro giorno o orario', title: 'Telepizza Amstelveen', res: 'Prenota un tavolo', ask: '', close: 'Chiudi', persons: 'Persone', less: 'Una persona in meno', more: 'Una persona in più', date: 'Data', other: 'Altra data', time: 'Ora', closed: 'chiuso', today: 'Oggi', none: 'Nessun orario online per questo giorno. Scegli un altro giorno o chiamaci.', isClosed: 'In questo giorno siamo chiusi.', back: 'Indietro', name: 'Nome', phone: 'Telefono', email: 'Indirizzo e-mail', note: 'Nota (facoltativa)', noteP: 'Per esempio: festeggiamo un compleanno', send: 'Richiedi prenotazione', busy: 'Invio in corso…', privacy: 'Usiamo i tuoi dati solo per questa prenotazione.', privacyL: 'Privacy', ok: 'La tua richiesta è stata inviata', okT: 'Ti contatteremo per confermare la prenotazione. Solo dopo il tavolo è definitivo.', fail: 'Invio non riuscito. Chiamaci e ci pensiamo noi:', bad: 'Controlla i campi segnati in rosso.', many: 'Gruppo più grande? Chiamaci:', p: 'persone', p1: 'persona', by: 'Reso possibile da', at: 'alle' },
+  es: { title2: 'Reservar mesa', moreT: 'Otro día u otra hora', title: 'Telepizza Amstelveen', res: 'Reservar mesa', ask: '', close: 'Cerrar', persons: 'Personas', less: 'Una persona menos', more: 'Una persona más', date: 'Fecha', other: 'Otra fecha', time: 'Hora', closed: 'cerrado', today: 'Hoy', none: 'No quedan horas en línea para este día. Elige otro día o llámanos.', isClosed: 'Este día estamos cerrados.', back: 'Volver', name: 'Nombre', phone: 'Teléfono', email: 'Correo electrónico', note: 'Nota (opcional)', noteP: 'Por ejemplo: celebramos un cumpleaños', send: 'Solicitar reserva', busy: 'Enviando…', privacy: 'Solo usamos tus datos para esta reserva.', privacyL: 'Privacidad', ok: 'Tu solicitud se ha enviado', okT: 'Te contactaremos para confirmar la reserva. Solo entonces tu mesa es definitiva.', fail: 'No se pudo enviar. Llámanos y lo arreglamos:', bad: 'Revisa los campos marcados en rojo.', many: '¿Grupo más grande? Llámanos:', p: 'personas', p1: 'persona', by: 'Hecho posible por', at: 'a las' },
 };
 type Lang = keyof typeof T;
 
@@ -67,7 +67,7 @@ const tel = () => el('a', { href: 'tel:' + D.phone }, D.phoneText);
 /* ---------- Reserveren ---------- */
 function stepWhen(pane: HTMLElement) {
   const today = ams().iso, max = addDays(today, D.days);
-  if (!state.date || state.date < today) { state.date = today; for (let i = 0; i < 14 && !slots(D, state.date).length; i++) state.date = addDays(state.date, 1); }
+  if (!state.date || state.date < today) { state.date = today; for (let i = 0; i < 14 && slots(D, state.date).length < 4; i++) state.date = addDays(state.date, 1); }
   const count = el('output', { 'aria-live': 'polite' }, '');
   const big = el('p', { class: 'as-hint' }, t.many + ' ', tel());
   const setN = (n: number) => { state.persons = Math.min(D.max, Math.max(1, n)); count.textContent = `${state.persons} ${state.persons === 1 ? t.p1 : t.p}`; minus.disabled = state.persons === 1; plus.disabled = state.persons === D.max; big.hidden = state.persons < D.max; };
@@ -75,7 +75,6 @@ function stepWhen(pane: HTMLElement) {
   const plus = el('button', { type: 'button', 'aria-label': t.more, onclick: () => setN(state.persons + 1) }, '+');
   const days = el('div', { class: 'as-days', role: 'group', 'aria-label': t.date });
   const times = el('div', { class: 'as-times', role: 'group', 'aria-label': t.time });
-  const next = el('button', { type: 'button', class: 'as-go', onclick: () => stepWho(pane) }, t.next);
   const other = el('input', { type: 'date', min: today, max, 'aria-label': t.other, onchange: () => { if (other.value && other.value >= today && other.value <= max) { state.date = other.value; state.time = ''; draw(); } } });
   const draw = () => {
     days.replaceChildren(...[...Array(14)].map((_, i) => {
@@ -85,13 +84,12 @@ function stepWhen(pane: HTMLElement) {
     }));
     other.value = state.date;
     const s = slots(D, state.date);
-    times.replaceChildren(...(s.length ? s.map(x => el('button', { type: 'button', 'aria-pressed': String(x === state.time), onclick: () => { state.time = x; draw(); times.querySelector<HTMLElement>('[aria-pressed=true]')?.focus({ preventScroll: true }); } }, x)) : [el('p', { class: 'as-hint' }, (dayHours(D, state.date) ? t.none : t.isClosed) + ' ', tel())]));
-    next.disabled = !state.time;
+    times.replaceChildren(...(s.length ? s.map(x => el('button', { type: 'button', 'aria-pressed': String(x === state.time), onclick: () => { state.time = x; stepWho(pane); } }, x)) : [el('p', { class: 'as-hint' }, (dayHours(D, state.date) ? t.none : t.isClosed) + ' ', tel())]));
   };
   pane.replaceChildren(
     el('div', { class: 'as-row' }, el('h3', {}, t.persons), el('div', { class: 'as-step' }, minus, count, plus)), big,
     el('div', { class: 'as-row' }, el('h3', {}, t.date), el('label', { class: 'as-other' }, el('span', {}, t.other), other)), days,
-    el('h3', {}, t.time), times, el('div', { class: 'as-foot' }, next));
+    el('h3', {}, t.time), times);
   setN(state.persons); draw();
   pane.scrollTop = 0;
 }
@@ -219,6 +217,8 @@ function chat(pane: HTMLElement) {
   bot({ t: P('Ciao! Ik ben de digitale hulp van Telepizza. Vraag me iets over het menu, de prijzen, openingstijden of bezorgen.', 'Ciao! I am Telepizza’s digital assistant. Ask me about the menu, prices, opening hours or delivery.'), acts: [c('Zijn jullie nu open?', 'Are you open now?'), c('Bezorgen jullie bij mij?', 'Do you deliver to me?'), c('Is het vlees halal?', 'Is the meat halal?'), c('Wat is vegetarisch?', 'What is vegetarian?')] });
 }
 
+const mafix = () => el('a', { href: 'https://mafix.nl/', target: '_blank', rel: 'noopener' }, 'Mafix');
+
 /* ---------- Venster ---------- */
 let panes: Record<'res' | 'ask', HTMLElement>, tabs: Record<'res' | 'ask', HTMLButtonElement>;
 function build() {
@@ -229,7 +229,7 @@ function build() {
   tabs = { res: tab('res', t.res), ask: tab('ask', t.ask) };
   box = el('section', { class: 'as', role: 'dialog', 'aria-label': t.title, hidden: true, onkeydown: (e: Event) => { if ((e as KeyboardEvent).key === 'Escape') close(); } },
     el('header', {}, chatOn ? el('div', { class: 'as-tabs', role: 'tablist' }, tabs.res, tabs.ask) : el('h2', { id: 'as-t-res' }, t.res), el('button', { type: 'button', class: 'as-x', 'aria-label': t.close, onclick: close }, '×')),
-    panes.res, panes.ask, el('footer', {}, t.by + ' ', el('b', {}, 'Mafix')));
+    panes.res, panes.ask, el('footer', {}, t.by + ' ', mafix()));
   document.body.append(box);
   stepWhen(panes.res); if (chatOn) chat(panes.ask);
 }
@@ -238,12 +238,48 @@ function show(k: 'res' | 'ask') {
 }
 function close() { box.hidden = true; document.documentElement.classList.remove('as-open'); last?.focus({ preventScroll: true }); }
 
+async function ready() {
+  if (D) return;
+  const l = document.documentElement.lang.slice(0, 2); lang = (l in T ? l : 'en') as Lang; t = T[lang];
+  D = await (await fetch('/assist-data.json')).json();
+  build();
+}
+
+/* ---------- Kaartje dat vanzelf uitklapt: aantal personen en meteen een tijd ---------- */
+let card: HTMLElement | null = null;
+const seen = () => { try { sessionStorage.setItem('tp-peek', '1'); } catch { /* geen opslag */ } };
+function unpeek() { card?.remove(); card = null; document.documentElement.classList.remove('as-peeking'); }
+export async function peek() {
+  await ready();
+  const pop = document.getElementById('nlpop');
+  if (card || !box.hidden || document.querySelector('.burger[open]') || (pop && !pop.hidden)) return;
+  const today = ams().iso, days: string[] = [];
+  for (let i = 0; i < 14 && days.length < 4; i++) { const d = addDays(today, i); if (slots(D, d).length) days.push(d); }
+  if (!days.length) return;
+  seen();
+  // Laat op de avond zijn er vandaag bijna geen tijden meer: begin dan bij de volgende dag.
+  let day = slots(D, days[0]).length < 4 && days[1] ? days[1] : days[0];
+  const go = (time: string) => { state.date = day; state.time = time; unpeek(); open('res', null); if (time) stepWho(panes.res); else stepWhen(panes.res); };
+  const fmt = (iso: string) => iso === today ? t.today : noon(iso).toLocaleDateString(lang === 'en' ? 'en-GB' : lang, { weekday: 'short', day: 'numeric', timeZone: 'UTC' });
+  const count = el('output', { 'aria-live': 'polite' }, ''), row = el('div', { class: 'as-pd', role: 'group', 'aria-label': t.date }), times = el('div', { class: 'as-times', role: 'group', 'aria-label': t.time });
+  const setN = (n: number) => { state.persons = Math.min(D.max, Math.max(1, n)); count.textContent = `${state.persons} ${state.persons === 1 ? t.p1 : t.p}`; minus.disabled = state.persons === 1; plus.disabled = state.persons === D.max; };
+  const minus = el('button', { type: 'button', 'aria-label': t.less, onclick: () => setN(state.persons - 1) }, '−'), plus = el('button', { type: 'button', 'aria-label': t.more, onclick: () => setN(state.persons + 1) }, '+');
+  const draw = () => {
+    row.replaceChildren(...days.map(d => el('button', { type: 'button', 'aria-pressed': String(d === day), 'aria-label': fmt(d) + ', ' + long(d), onclick: () => { day = d; draw(); row.querySelector<HTMLElement>('[aria-pressed=true]')?.focus({ preventScroll: true }); } }, fmt(d))));
+    // Etenstijd eerst; is die voorbij, dan de tijden die er nog zijn.
+    const all = slots(D, day), eve = all.filter(x => x >= '17:30');
+    times.replaceChildren(...(eve.length ? eve : all).slice(0, 8).map(x => el('button', { type: 'button', onclick: () => go(x) }, x)));
+  };
+  card = el('section', { class: 'as as-peek', 'aria-label': t.title2, onkeydown: (e: Event) => { if ((e as KeyboardEvent).key === 'Escape') unpeek(); } },
+    el('header', {}, el('h2', {}, t.title2), el('button', { type: 'button', class: 'as-x', 'aria-label': t.close, onclick: unpeek }, '×')),
+    el('div', { class: 'as-pb' }, el('div', { class: 'as-row' }, el('h3', {}, t.persons), el('div', { class: 'as-step' }, minus, count, plus)), row, times, el('button', { type: 'button', class: 'as-link', onclick: () => go('') }, t.moreT)),
+    el('footer', {}, t.by + ' ', mafix()));
+  setN(state.persons); draw();
+  document.body.append(card); document.documentElement.classList.add('as-peeking');
+}
+
 export async function open(k: 'res' | 'ask', from: HTMLElement | null) {
-  if (!D) {
-    const l = document.documentElement.lang.slice(0, 2); lang = (l in T ? l : 'en') as Lang; t = T[lang];
-    D = await (await fetch('/assist-data.json')).json();
-    build();
-  }
+  await ready(); unpeek(); seen();
   if (from) last = from;
   box.hidden = false; document.documentElement.classList.add('as-open'); show(k);
   (k === 'ask' && matchMedia('(min-width:700px)').matches ? panes.ask.querySelector('input') : box.querySelector<HTMLElement>('.as-x'))?.focus({ preventScroll: true });

@@ -92,7 +92,10 @@ export const site = {
   // Google-score volgens het Google Bedrijfsprofiel (12 december 2026: 4,8, bijna 1.500 reviews).
   // TODO-CONTROLEREN: actuele aantal reviews. Dit getal wordt overal op de site gebruikt.
   rating: { label: 'Excellent', value: 4.8, count: 1524 },
-  googleReviewsUrl: 'https://www.google.com/maps/place/Restaurant+Telepizza/@52.3169572,4.857271,17z',
+  // Links met het unieke nummer van de zaak. Zonder dat nummer (data=…) opent Google Maps een lege pagina.
+  googleReviewsUrl: 'https://www.google.com/maps/place/Restaurant+Telepizza/@52.3169572,4.857271,17z/data=!4m8!3m7!1s0x47c5e1d85ce89c19:0xb8c379a50fb2d26b!8m2!3d52.3169572!4d4.857271!9m1!1b1!16s%2Fg%2F1td0s1rk',
+  googleWriteReviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJGZzoXNjhxUcRa9KyD6V5w7g',
+  googlePlaceUrl: 'https://www.google.com/maps?cid=13313618673277260395',
   // Echte Google-reviews (Google Maps en de huidige site), nieuwste eerst.
   reviews: [
     { author: 'Georgin Forham', lang: 'nl', text: 'Wij hebben hier gegeten bij Telepizza en het was heerlijk. Zowel de pizza, pasta als de calzone waren van goede kwaliteit en smaakten erg vers. Wij hadden gereserveerd via hun eigen website en kwamen rond 18:00 aan in een volle zaak, wat altijd een goed teken is. Ondanks de drukte werden we vriendelijk ontvangen en snel geholpen.' },
