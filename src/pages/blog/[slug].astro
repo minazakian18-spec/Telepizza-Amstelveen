@@ -35,7 +35,7 @@ const main: [string, string] = m0 ? [m0[1], m0[2]] : ['/', 'ons Italiaans restau
   </style>
   <article class="wrap art">
     <p class="meta">Door {site.name} · <time datetime={a.date}>{fmt(a.date)}</time>{a.updated && <> · bijgewerkt <time datetime={a.updated}>{fmt(a.updated)}</time></>}</p>
-    <h1>{a.title}</h1>
+    <h1 style={a.title.split(/\s/).some(w => w.length > 14) ? 'font-size:clamp(1.5rem,7.6vw,3.55rem)' : undefined}>{a.title}</h1>
     <p class="lead">{a.intro}</p>
     <figure><img src={a.img} alt={a.imgAlt} style={`object-position:${a.imgPos ?? 'center'}`} width="1200" height="750" fetchpriority="high" /></figure>
     <div class="prose" set:html={withHalalInfo(a.body)} />
