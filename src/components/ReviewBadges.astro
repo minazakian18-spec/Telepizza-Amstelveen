@@ -17,7 +17,7 @@ const fmt = (n: number) => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
 const pct = (p: { score: string; max: string }) => Math.round(parseFloat(p.score.replace(',', '.')) / parseFloat(p.max) * 100);
 ---
 <div class="rb">
-  <p class="rb-t">{t.title}</p>
+  <p class="sr-only">{t.title}</p>
   <ul>
     {site.platforms.map(p => (
       <li><a href={p.url} rel="noopener" target="_blank" class:list={['rb-c', `rb-${p.id}`]}>
@@ -27,27 +27,31 @@ const pct = (p: { score: string; max: string }) => Math.round(parseFloat(p.score
           <b>{p.name}</b>
         </span>
         <span class="rb-s"><strong dir="ltr">{lang === 'en' ? p.score.replace(',', '.') : p.score}</strong><span>/{p.max}</span></span>{" "}
-        {p.id === 'google' && <span class="rb-st" style={`--p:${pct(p)}%`} role="img" aria-label={`${p.score} ${t.outOf} ${p.max}`}>★★★★★</span>}{" "}
-        <span class="rb-n">{fmt(p.count)} {t.reviews}</span>
+        <span class="rb-i">{p.id === 'google' && <span class="rb-st" style={`--p:${pct(p)}%`} role="img" aria-label={`${p.score} ${t.outOf} ${p.max}`}>★★★★★</span>}{" "}
+        <span class="rb-n">{fmt(p.count)} {t.reviews}</span></span>
       </a></li>
     ))}
   </ul>
 </div>
 <style>
-  .rb{max-width:720px;margin:0 auto;color:#fff}
-  .rb-t{text-align:center;margin:0 0 14px;font:800 .75rem/1 var(--head);letter-spacing:.18em;text-transform:uppercase;color:#f1e3cf}
+  .rb{max-width:760px;margin:0 auto}
   .rb ul{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;margin:0;padding:0}
-    .rb-c{display:flex;flex-direction:column;align-items:flex-start;gap:6px;height:100%;padding:18px 16px 16px;border-radius:16px;background:var(--bg);color:var(--fg);text-decoration:none;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
-  .rb-google{--bg:#fff;--fg:#202124;--mut:#5f6368;--star:#fbbc04;--off:#dadce0}.rb-thefork{--bg:#8ee05f;--fg:#00473c;--mut:#00473c;--star:#00473c;--off:rgba(0,71,60,.25)}
-  .rb-google::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#4285f4 0 25%,#ea4335 0 50%,#fbbc05 0 75%,#34a853 0)}
-  .rb-c:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
-  .rb-h{display:flex;align-items:center;gap:8px}
-  .rb-h svg{width:24px;height:24px;flex:none}
-  .rb .rb-h b{font:800 .95rem/1 var(--head);color:var(--fg);text-transform:none;margin:0}
-  .rb-s{display:flex;align-items:baseline;gap:2px;margin-top:4px}
-  .rb-s strong{font:900 2.6rem/1 var(--head);letter-spacing:-.02em}
-  .rb-s span{font:800 1rem/1 var(--head);color:var(--mut)}
-  .rb-st{font-size:1.1rem;letter-spacing:2px;line-height:1;background:linear-gradient(90deg,var(--star) var(--p),var(--off) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .rb-n{font-size:.85rem;color:var(--mut);font-weight:600}
-  @media(min-width:700px){.rb-c{padding:20px 22px}.rb-s strong{font-size:3.2rem}}
+  .rb-c{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"s h" "s n";column-gap:16px;row-gap:5px;align-items:center;height:100%;padding:14px 20px;border-radius:14px;background:var(--bg);color:var(--fg);text-decoration:none;transition:transform .15s}
+  .rb-google{--bg:#fff;--fg:#202124;--mut:#5f6368;--star:#fbbc04;--off:#dadce0}
+  .rb-thefork{--bg:#8ee05f;--fg:#00473c;--mut:#00473c;--star:#00473c;--off:rgba(0,71,60,.25)}
+  .rb-c:hover{transform:translateY(-2px)}
+  .rb-h{grid-area:h;display:flex;align-items:center;gap:8px;align-self:end}
+  .rb-h svg{width:20px;height:20px;flex:none}
+  .rb-h b{font:800 1rem/1 var(--head)}
+  .rb-s{grid-area:s;display:flex;align-items:baseline;gap:1px}
+  .rb-s strong{font:900 2.7rem/1 var(--head);letter-spacing:-.03em}
+  .rb-s span{font:800 .95rem/1 var(--head);color:var(--mut)}
+  .rb-i{grid-area:n;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;align-self:start}
+  .rb-st{font-size:1rem;letter-spacing:1px;line-height:1;background:linear-gradient(90deg,var(--star) var(--p),var(--off) var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rb-n{font-size:.88rem;line-height:1.2;color:var(--mut);font-weight:600}
+  @media(max-width:600px){
+    .rb ul{gap:10px}
+    .rb-c{grid-template-columns:1fr;grid-template-areas:"h" "s" "n";padding:14px;row-gap:8px;align-content:start}
+    .rb-s strong{font-size:2.3rem}
+  }
 </style>

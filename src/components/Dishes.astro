@@ -1,9 +1,10 @@
 ---
-// Gerechten als regels op een gedrukte menukaart: naam, stippellijn, prijs en omschrijving.
+// Gerechten als ronde borden op een donkere tafel: foto, naam, prijs en omschrijving.
 import { eur, dishName, notHalalLabel, type Dish } from '../data/dishes';
+import { media } from '../lib/media';
 import type { Lang } from '../i18n/ui';
-interface Props { items: Dish[]; lang?: Lang }
-const { items, lang = 'nl' } = Astro.props;
+interface Props { later?: boolean; items: Dish[]; lang?: Lang }
+const { items, lang = 'nl', later = false } = Astro.props;
 const tags: Record<string, Partial<Record<Lang, string>>> = {
   Huisspecialiteit: { en: 'House special', de: 'Spezialität', tr: 'Özel', ar: 'طبق البيت', fr: 'Spécialité', it: 'Specialità', es: 'Especialidad' },
   Favoriet: { en: 'Favourite', de: 'Favorit', tr: 'Favori', ar: 'المفضّل', fr: 'Favori', it: 'Preferito', es: 'Favorito' },
@@ -12,12 +13,18 @@ const tags: Record<string, Partial<Record<Lang, string>>> = {
   Grill: { de: 'Grill', tr: 'Izgara', ar: 'مشوي', fr: 'Grill', it: 'Griglia', es: 'Parrilla' },
 };
 const tag = (x: string) => (lang === 'nl' ? x : tags[x]?.[lang] ?? x);
+// Kolommen op een breed scherm, zodat de laatste rij altijd vol is: 5 naast elkaar, anders 4 of 3.
+const n = items.length;
+const cols = n % 4 === 0 ? 4 : n % 5 === 0 ? 5 : n % 3 === 0 ? 3 : 4;
+const plate = (img: string) => media(`menu/rond/${img}.webp`) ?? media(`menu/bord/${img}.webp`) ?? media(`menu/${img}.webp`);
 ---
-<div class="carta">
-  {items.map(d => (
-    <article class="ci">
-      <div class="hd"><h3>{dishName[d.name]?.[lang] ?? d.name}{d.tag && <><span class="sr-only"> – </span><span class="tag">{tag(d.tag)}</span></>}{d.notHalal && <><span class="sr-only"> – </span><span class="tag nh">{notHalalLabel[lang] ?? notHalalLabel.en}</span></>}</h3>{" "}<span class="dots" aria-hidden="true"></span><span class="sr-only"> – </span><span class="price" dir="ltr">{eur(d.price, lang)}</span></div>
-      <p lang={lang === 'nl' ? undefined : 'en'}>{lang === 'nl' ? d.text : d.en ?? d.text}</p>
+<div class="plates" style={`--n:${cols}`}>
+  {items.map(d => { const src = plate(d.img); return (
+    <article class="pl">
+      {src && <img class="plate" src={later ? undefined : src} data-defer-src={later ? src : undefined} alt={`${dishName[d.name]?.[lang] ?? d.name}, Telepizza Amstelveen`} width="420" height="420" loading="lazy" decoding="async" />}
+      <h3>{dishName[d.name]?.[lang] ?? d.name}</h3>{" "}
+      <p class="pl-m"><span class="price" dir="ltr">{eur(d.price, lang)}</span>{d.tag && <>{" "}<span class="tag">{tag(d.tag)}</span></>}{d.notHalal && <>{" "}<span class="tag nh">{notHalalLabel[lang] ?? notHalalLabel.en}</span></>}</p>
+      <p class="pl-d" lang={lang === 'nl' ? undefined : 'en'}>{lang === 'nl' ? d.text : d.en ?? d.text}</p>
     </article>
-  ))}
+  ); })}
 </div>

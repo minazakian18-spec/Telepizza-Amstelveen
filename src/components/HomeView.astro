@@ -85,6 +85,9 @@ const polAlts: Record<string, [string, string, string]> = {
 };
 const PL = polAlts[lang] ?? polAlts.en;
 const polSlides: [string, string][] = [['pol-gevel', A.front], ['pol-spaghetti', PL[0]], ['pol-pizza', PL[1]], ['pol-penne', PL[2]]];
+// Foto bij elke gelegenheid (nl: twee, familie, vrienden, catering) of manier van eten (andere talen: hier, afhalen, bezorgen).
+const occ = (n: string) => `/images/gelegenheid/${n}.webp`;
+const occImg = lang === 'nl' ? [occ('diner-voor-twee'), occ('familie'), occ('vrienden'), occ('catering')] : [occ('diner-voor-twee'), occ('catering'), '/images/eigen/pizzas-tonno-en-bbq-op-tafel-sm.webp', occ('vrienden')];
 // Hero-slides. Een slide verschijnt alleen als het bestand in public/images/hero/ bestaat.
 const heroAlt: Record<string, [string, string, string, string]> = {
   nl: ['Restaurantzaal van Telepizza Amstelveen met neonletters en plantenwand', 'Volle restaurantzaal van Telepizza Amstelveen met gasten aan lange tafels', 'Gasten eten pizza en pasta aan een lange tafel bij Telepizza Amstelveen', 'Eigenaren van Telepizza voor het restaurant aan de Amsterdamseweg 452 in Amstelveen'],
@@ -92,7 +95,7 @@ const heroAlt: Record<string, [string, string, string, string]> = {
 };
 const HA = heroAlt[lang] ?? heroAlt.en;
 const heroAll = [
-  { n: 'zaal-neon', w: 1600, h: 1042, pos: '30% 40%', alt: HA[0] },
+  { n: 'zaal-neon', w: 1600, h: 1042, pos: '24% 40%', alt: HA[0] },
   { n: 'volle-zaal', w: 1600, h: 1837, pos: '55% 55%', alt: HA[1], todo: 'AVG' }, // TODO-CONTROLEREN: toestemming gasten op deze foto (AVG)
   { n: 'gasten-tafel', w: 1200, h: 1600, pos: '50% 45%', alt: HA[2], todo: 'AVG' }, // TODO-CONTROLEREN: toestemming gasten op deze foto (AVG)
   { n: 'gevel-eigenaren', w: 1200, h: 630, pos: '45% 40%', alt: HA[3], small: true }, // TODO-CONTROLEREN: gevelfoto in hogere resolutie (min. 1600 px breed, mét logo) aanleveren
@@ -126,7 +129,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage
           : <img class:list={['slide', { small: x.small }]} data-src={hp(x.n)} data-srcset={x.small ? undefined : hs(x.n)} sizes="100vw" alt={x.alt} width={x.w} height={x.h} style={`object-position:${x.pos}`} decoding="async" />}
       </>
     ))}
-    <div class="tagline"><span>Ristorante · Pizzeria · Grill</span>
+    <div class="tagline"><span class="tl">Ristorante · Pizzeria · Grill</span>
       <div class="btns hero-btns"><a class="btn primary" href={site.orderUrl!} rel="noopener">{t.order}</a><a class="btn" href={site.reserveUrl!} rel="noopener">{t.reserve}</a></div>
       <OpenToday lang={lang} />
     </div>
@@ -138,44 +141,31 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage
     <p class="facts-line"><HalalInfo lang={lang} />{site.awards.map(a => <span> · {a.label} ({a.by})</span>)}</p>
   </div></section>
 
-  <section class="wrap intro">
-    <div>
+  <section class="intro"><div class="wrap">
+    <div class="txt">
       <h1 set:html={c.h1} />
-      <div class="txt">
-        <p class="lead-eat" set:html={c.lead} />
-        <div class="btns"><a class="btn primary" href={site.reserveUrl!} rel="noopener">{t.reserve}</a><a class="btn" href={site.orderUrl!} rel="noopener">{t.order}</a></div>
-        <div class="links"><a class="lnk" href={menu}>{t.viewMenu}</a><a class="lnk" href={pathFor(lang, 'catering')}>{t.nav.catering}</a></div>
-      </div>
+      <p class="lead-eat" set:html={c.lead} />
+      <div class="btns"><a class="btn primary" href={site.reserveUrl!} rel="noopener">{t.reserve}</a><a class="btn" href={site.orderUrl!} rel="noopener">{t.order}</a></div>
+      <div class="links"><a class="lnk" href={menu}>{t.viewMenu}</a><a class="lnk" href={pathFor(lang, 'catering')}>{t.nav.catering}</a></div>
     </div>
-  </section>
-
-  <section class="sec green"><div class="wrap">
-    <div class="head"><div><p class="eyebrow">{c.favEyebrow}</p><h2>{c.favTitle}</h2></div><a class="btn" href={menu}>{t.fullMenu}</a></div>
-    <Dishes lang={lang} items={pick('telePizza', 'truffel', 'chef', 'carbonara', 'tartufo', 'salmone', 'ribs', 'lasagna', 'popeye', 'shoarmaSchotel')} />
+    <img class="bord" data-defer-src={ph('pizza-vers-md')} data-defer-srcset={`${ph('pizza-vers-sm')} 520w, ${ph('pizza-vers-md')} 840w, ${ph('pizza-vers')} 1200w`} sizes="(min-width:1000px) 52vw, 104vw" alt={PA['pizza-salami-champignons-paprika']} width="1200" height="1036" decoding="async" />
   </div></section>
 
-  <section class="trust heritage-band"><div class="wrap">
-    <div class="heritage">
-      <div class="seal" aria-hidden="true"><span>{HG.since}</span> <b>{site.foundingYear}</b> <span>{HG.years}</span></div>
-      <p><strong>{site.foundingYear}–{new Date().getFullYear()}</strong> {HG.line}</p>
-    </div>
+  <section class="sec green tafel"><div class="wrap">
+    <div class="head"><div><p class="eyebrow">{c.favEyebrow}</p><h2>{c.favTitle}</h2></div></div>
+    <Dishes later lang={lang} items={pick('telePizza', 'truffel', 'carbonara', 'ribs', 'popeye', 'chef', 'tartufo', 'shoarmaSchotel')} />
+    <p class="tafel-m"><a class="btn" href={menu}>{t.fullMenu}</a></p>
   </div></section>
 
   <section class="hello"><div class="wrap">
     <div class="note">
+      <div class="seal" aria-hidden="true"><span>{HG.since}</span> <b>{site.foundingYear}</b> <span>{HG.years}</span></div>
       <p class="script">{H.t}</p>
       <p>{H.p}</p>
-      <p class="sign">— {H.sign}</p>
+      <p>{HG.line}</p>
+      <p class="sign">{H.sign}</p>
     </div>
-    <div class="swipe" tabindex="0" aria-roledescription="carrousel" aria-label="Foto's van Telepizza Amstelveen">{polSlides.map(([n, alt]) => <img data-defer-src={ph(n)} data-defer-srcset={ss(n)} sizes="(min-width:900px) 30vw, 78vw" alt={alt} width="800" height="1000" decoding="async" />)}</div>
-    <script is:inline>(function(){var s=document.querySelector('.swipe');if(!s)return;var o=[].slice.call(s.children),n=o.length;
-      o.forEach(function(i){var c=i.cloneNode(true);c.alt='';c.setAttribute('aria-hidden','true');c.loading='lazy';s.appendChild(c)});
-      if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-      var vis=0,hold=0,step=function(){return s.children[1].offsetLeft-s.children[0].offsetLeft},loop=function(){return step()*n};
-      s.addEventListener('scroll',function(){if(s.scrollLeft>=loop()){s.style.scrollBehavior='auto';s.style.scrollSnapType='none';s.scrollLeft-=loop();s.offsetWidth;s.style.scrollSnapType='';s.style.scrollBehavior=''}},{passive:true});
-      ['pointerdown','touchstart','mouseenter','focusin'].forEach(function(e){s.addEventListener(e,function(){hold=Date.now()+6000},{passive:true})});
-      new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(s);
-      setInterval(function(){if(!vis||document.hidden||Date.now()<hold)return;s.scrollBy({left:step(),behavior:'smooth'})},3500)})();</script>
+    <div class="fotos" tabindex="0" role="group" aria-label="Telepizza Amstelveen">{polSlides.map(([n, alt]) => <img data-defer-src={ph(n)} data-defer-srcset={ss(n)} sizes="(min-width:900px) 280px, 74vw" alt={alt} width="800" height="1000" decoding="async" />)}</div>
   </div></section>
 
   <section class="welcome">
@@ -184,13 +174,13 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage
       <p class="eyebrow">Benvenuti a Telepizza</p>
       <h2>{c.salaTitle}</h2>
       <p>{c.story[1]}</p>
-      <div class="btns"><a class="btn primary" href={site.reserveUrl!} rel="noopener">{t.reserve}</a><a class="btn" href={site.orderUrl!} rel="noopener">{t.order}</a></div>
+      <div class="btns"><a class="btn primary" href={site.reserveUrl!} rel="noopener">{t.reserve}</a></div>
     </div>
   </section>
 
   <section class="sec"><div class="wrap">
     <div class="head"><h2>{c.waysTitle}</h2></div>
-    <div class="occ">{c.ways.map(([h, p]) => <div><h3>{h}</h3><p set:html={withHalalInfo(p, lang)} /></div>)}</div>
+    <div class="occ" style={`--n:${c.ways.length}`}>{c.ways.map(([h, p], i) => <div><img src={occImg[i]} alt="" width="800" height="640" loading="lazy" decoding="async" /><div><h3>{h}</h3><p set:html={withHalalInfo(p, lang)} /></div></div>)}</div>
   </div></section>
 
   <div id="reviews"><Reviews lang={lang} /></div>
@@ -203,7 +193,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage
       </div></div>
     <div class="insta">{['neon', 'pizza-salami-champignons-paprika', 'bar', 'pizza-rond', 'pasta-vork', 'zaal-planten'].map(n => <a href="https://www.instagram.com/telepizza_nl/" rel="noopener" aria-label="Instagram"><img src={ph(n + '-sm')} alt={PA[n]} width="400" height="400" loading="lazy" decoding="async" /></a>)}</div>
     {/* TODO-CONTROLEREN: bron/link voor "300.000 views" en het krantenartikel */}
-    <p style="margin-top:28px">{c.press}</p>
+    <p class="press">{c.press}</p>
   </div></section>
 
   {lang === 'nl' && <section class="sec alt"><div class="wrap">
@@ -211,16 +201,16 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage
     <div class="journal">{articles.slice(0, 3).map(a => <a href={`/blog/${a.slug}/`}><img src={a.img} alt={a.imgAlt} style={`object-position:${a.imgPos ?? 'center'}`} width="1200" height="750" loading="lazy" decoding="async" /><small>Blog · {new Date(a.date).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}</small><h3>{a.title}</h3></a>)}</div>
   </div></section>}
 
-  <section class="sec alt"><div class="wrap">
+  <section class="sec alt waarom"><div class="wrap">
     <h2>{c.seoTitle}</h2>
-    <div class="seo prose" style="margin-top:32px">{c.seo.map(([h, p]) => <><h3>{h}</h3><p set:html={withHalalInfo(p, lang)} /></>)}</div>
+    <div class="seo prose">{c.seo.map(([h, p]) => <><h3>{h}</h3><p set:html={withHalalInfo(p, lang)} /></>)}</div>
   </div></section>
 
-  <section class="sec"><div class="wrap" style="max-width:900px">
+  <section class="sec faq"><div class="wrap">
     <h2>{lang === 'nl' ? 'Veelgestelde vragen' : 'FAQ'}</h2>
-    {c.faq.map(([q, a]) => <details><summary><h3 class="faq-q">{q}</h3></summary><p set:html={a} /></details>)}
+    <div>{c.faq.map(([q, a]) => <details><summary><h3 class="faq-q">{q}</h3></summary><p set:html={a} /></details>)}
     <slot name="faqmore" />
-    {lang === 'nl' && <KeywordLinks current="/" />}
+    {lang === 'nl' && <KeywordLinks current="/" />}</div>
   </div></section>
   <script is:inline>
     // Slides 2+ pas 2,5 s na window.load laden; de wisseling start 4 s na load (niet bij prefers-reduced-motion).

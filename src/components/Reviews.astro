@@ -9,9 +9,13 @@ const ordered = lang === 'nl' ? site.reviews : [...site.reviews].sort((a, b) => 
 const fmt = (n: number) => n.toLocaleString(lang === 'en' ? 'en-GB' : 'nl-NL');
 const fork = site.platforms.find(p => p.id === 'thefork');
 const score = lang === 'en' ? String(site.rating.value) : String(site.rating.value).replace('.', ',');
-const L: Record<string, { reviews: string }> = { nl: { reviews: 'reviews' }, en: { reviews: 'reviews' }, de: { reviews: 'Bewertungen' }, fr: { reviews: 'avis' }, it: { reviews: 'recensioni' }, es: { reviews: 'reseñas' } };
+const L: Record<string, { reviews: string; prev: string; next: string }> = {
+  nl: { reviews: 'reviews', prev: 'Vorige reviews', next: 'Volgende reviews' }, en: { reviews: 'reviews', prev: 'Previous reviews', next: 'Next reviews' },
+  de: { reviews: 'Bewertungen', prev: 'Vorherige Bewertungen', next: 'Nächste Bewertungen' }, fr: { reviews: 'avis', prev: 'Avis précédents', next: 'Avis suivants' },
+  it: { reviews: 'recensioni', prev: 'Recensioni precedenti', next: 'Recensioni successive' }, es: { reviews: 'reseñas', prev: 'Reseñas anteriores', next: 'Reseñas siguientes' },
+};
 const l = L[lang] ?? L.en;
-const colors = ['#1a73e8', '#d93025', '#188038', '#e37400', '#9334e6', '#12b5cb', '#c5221f', '#5f6368'];
+const colors = ['#1a73e8', '#d93025', '#188038', '#b45309', '#9334e6', '#0b7285', '#c5221f', '#5f6368'];
 const colorOf = (n: string) => colors[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % colors.length];
 const g = (s: number) => `<svg viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true"><path fill="#4285F4" d="M45.1 24.5c0-1.6-.1-3.1-.4-4.5H24v8.5h11.8a10 10 0 0 1-4.4 6.6v5.5h7.1c4.2-3.8 6.6-9.5 6.6-16.1z"/><path fill="#34A853" d="M24 46c5.9 0 10.9-2 14.5-5.4l-7.1-5.5c-2 1.3-4.5 2.1-7.4 2.1-5.7 0-10.6-3.9-12.3-9H4.4v5.7A22 22 0 0 0 24 46z"/><path fill="#FBBC05" d="M11.7 28.2a13.2 13.2 0 0 1 0-8.4v-5.7H4.4a22 22 0 0 0 0 19.8l7.3-5.7z"/><path fill="#EA4335" d="M24 10.8c3.2 0 6.1 1.1 8.4 3.3l6.3-6.3A22 22 0 0 0 4.4 14.1l7.3 5.7c1.7-5.1 6.6-9 12.3-9z"/></svg>`;
 ---
@@ -38,21 +42,23 @@ const g = (s: number) => `<svg viewBox="0 0 48 48" width="${s}" height="${s}" ar
         </figure></li>
       ))}
     </ul>
-    <script is:inline>(function(){var s=document.currentScript.previousElementSibling;var o=[].slice.call(s.children),n=o.length;
+    <div class="rv-nav"><button type="button" class="rv-b" data-d="-1" aria-label={l.prev}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" class="rv-b" data-d="1" aria-label={l.next}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>
+    <script is:inline>(function(){var s=document.currentScript.parentNode.querySelector('.rv-row');var o=[].slice.call(s.children),n=o.length;
       o.forEach(function(i){var c=i.cloneNode(true);c.setAttribute('aria-hidden','true');s.appendChild(c)});
+      var hold=0;s.parentNode.querySelectorAll('.rv-b').forEach(function(b){b.addEventListener('click',function(){hold=Date.now()+12000;var w=s.children[1].offsetLeft-s.children[0].offsetLeft,k=Math.max(1,Math.round(s.clientWidth/w)),d=+b.dataset.d*w*k,T=w*n;if(d<0&&s.scrollLeft<-d-4){s.style.scrollBehavior='auto';s.style.scrollSnapType='none';s.scrollLeft+=T;s.offsetWidth;s.style.scrollSnapType='';s.style.scrollBehavior=''}s.scrollBy({left:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
       if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-      var vis=0,hold=0,step=function(){return s.children[1].offsetLeft-s.children[0].offsetLeft};
+      var vis=0,step=function(){return s.children[1].offsetLeft-s.children[0].offsetLeft};
       s.addEventListener('scroll',function(){var L=step()*n;if(s.scrollLeft>=L){s.style.scrollBehavior='auto';s.style.scrollSnapType='none';s.scrollLeft-=L;s.offsetWidth;s.style.scrollSnapType='';s.style.scrollBehavior=''}},{passive:true});
       ['pointerdown','touchstart','mouseenter','focusin'].forEach(function(e){s.addEventListener(e,function(){hold=Date.now()+6000},{passive:true})});
       new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(s);
       setInterval(function(){if(!vis||document.hidden||Date.now()<hold)return;s.scrollBy({left:step(),behavior:'smooth'})},4000)})();</script>
-    <p class="rv-more"><a class="btn" href={site.googleReviewsUrl} rel="noopener" target="_blank">{t.reviewsAll}</a></p>
+    <div class="btns rv-more">{lang === 'nl' && <a class="btn primary" href="/reviews/">Lees alle reviews</a>}<a class="btn" href={site.googleReviewsUrl} rel="noopener" target="_blank">{t.reviewsAll}</a></div>
   </div>
 </section>
 <style>
-  .rvs{padding:96px 0;background:#f3e6d3}
+  .rvs{padding:clamp(64px,8.5vw,112px) 0;background:var(--bg2);overflow-x:clip}
   .rv-top{text-align:center;margin-bottom:44px}
-  .rv-top h2{margin:6px 0 22px}
+  .rv-top h2{margin:0 0 22px}
   .rv-scores{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px}
   .rv-scores a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-size:.95rem}
   .rv-scores b{font:900 1.5rem/1 var(--head)}
@@ -60,9 +66,17 @@ const g = (s: number) => `<svg viewBox="0 0 48 48" width="${s}" height="${s}" ar
   .rv-fk{font:800 .95rem/1 var(--head);color:#00665c}
   .rv-st{color:#f2a900;letter-spacing:2px;font-size:1rem;line-height:1}
   .rv-row{display:flex;gap:18px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;list-style:none;margin:0 -4px;padding:4px 4px 18px}
+  .rv-row{margin:0;padding:4px 2px 18px}
+  @media(max-width:699px){.rv-row{margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}}
   .rv-row::-webkit-scrollbar{display:none}
   :global(html.snap) .rv-row{scroll-snap-type:x mandatory}
   .rv-row li{flex:0 0 min(86%,360px);scroll-snap-align:start;display:flex}
+  @media(min-width:700px){.rv-row li{flex-basis:calc((100% - 18px)/2)}}
+  @media(min-width:1000px){.rv-row li{flex-basis:calc((100% - 36px)/3)}}
+  .rv-nav{display:flex;justify-content:center;gap:12px;margin-top:10px}
+  .rv-b{display:grid;place-items:center;width:50px;height:50px;padding:0;border:2px solid var(--ink);border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+  .rv-b:hover{background:var(--ink);color:var(--bg)}
+  .rv-b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
   .rv-card{margin:0;display:flex;flex-direction:column;gap:14px;border-radius:20px;width:100%}
   .rv-card{background:#fff;padding:24px;box-shadow:0 1px 0 rgba(74,46,30,.08),0 14px 32px rgba(74,46,30,.08)}
   .rv-card blockquote{margin:0;font-size:1rem;line-height:1.6;color:#3b2d24;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;flex:1}
@@ -71,5 +85,5 @@ const g = (s: number) => `<svg viewBox="0 0 48 48" width="${s}" height="${s}" ar
   .rv-card figcaption b{font:700 1rem/1.2 var(--sans)}
   .rv-card figcaption small{display:flex;align-items:center;gap:5px;font-size:.8rem;color:#6b5a4a}
   .rv-av{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:50%;background:var(--c);color:#fff;font:600 1.1rem/1 var(--sans)}
-  .rv-more{text-align:center;margin:36px 0 0}
+  .rv-more{justify-content:center;margin:26px 0 0}
 </style>

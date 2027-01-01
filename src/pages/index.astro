@@ -20,7 +20,7 @@ const c: HomeCopy = {
   favEyebrow: 'Onze kaart', favTitle: 'Specialiteiten van het huis',
   waysTitle: 'Voor elke gelegenheid',
   ways: [
-    ['Diner voor twee', 'Een romige pasta, een pizza om te delen en een fles wijn. Reserveer je tafel online via TheFork.'],
+    ['Diner voor twee', 'Een romige pasta, een pizza om te delen en een fles wijn. Reserveer je tafel online.'],
     ['Familie & verjaardagen', 'Grote tafels, iets voor ieder wat wils en kinderen zijn welkom. Bel ons voor groepen.'],
     ['Avond met vrienden', 'Cocktails en pizza tot laat: op vrijdag en zaterdag zijn we open tot 03:20.'],
     ['Catering & bedrijven', 'Italiaanse catering voor feesten, kantoor en borrels in Amstelveen. <a href="/catering-italiaans-restaurant-amstelveen/">Meer over catering</a>.'],
@@ -38,7 +38,7 @@ const c: HomeCopy = {
     ['Spreek je liever Engels?', 'Onze menukaart is ook in het Engels beschikbaar en ons team spreekt Engels. Handig voor internationale gasten in Amstelveen. <a href="/en/">Bekijk onze Engelse website</a>.'],
   ],
   faq: [
-    ['Kan ik bij Telepizza reserveren?', `Ja, reserveer online via TheFork of bel ${site.phoneDisplay}. Voor groepen en verjaardagen denken we graag mee.`],
+    ['Kan ik bij Telepizza reserveren?', `Ja, reserveer online of bel ${site.phoneDisplay}. Voor groepen en verjaardagen denken we graag mee.`],
     ['Waar zit Telepizza Amstelveen?', `Aan de ${fullAddress}, in het noorden van Amstelveen, vlak bij Randwijck en de grens met Amsterdam.`],
     ['Tot hoe laat zijn jullie open?', 'Dinsdag tot en met donderdag van 14:45 tot 02:00. Vrijdag en zaterdag van 14:45 tot 03:20. Zondag van 14:45 tot 02:15. Op maandag zijn we gesloten.'],
     ['Is het vlees halal?', 'Ja, al ons vlees is halal, behalve gerechten met het label ‘Niet halal’ (met varkensvlees).'],
@@ -47,5 +47,5 @@ const c: HomeCopy = {
 };
 ---
 <HomeView lang="nl" c={c}>
-  <p slot="faqmore" class="center" style="margin-top:24px"><a href="/veelgestelde-vragen/">Meer vragen en antwoorden</a></p>
+  <p slot="faqmore" style="margin-top:24px"><a href="/veelgestelde-vragen/">Meer vragen en antwoorden</a></p>
 </HomeView>

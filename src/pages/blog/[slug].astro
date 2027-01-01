@@ -20,7 +20,8 @@ const main: [string, string] = m0 ? [m0[1], m0[2]] : ['/', 'ons Italiaans restau
 <Base title={seoTitle} description={seoDesc} image={a.img} imageAlt={a.imgAlt} crumbs={[{ name: 'Blog', path: '/blog/' }, { name: a.title, path: `/blog/${a.slug}/` }]} schema={[ld]}>
   <style>
     .art{max-width:760px;margin:0 auto;padding-top:24px;padding-bottom:40px}
-    .art time{font:500 .75rem/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+    .art time{font:600 .95rem/1.2 var(--sans);color:#a81c13}
+    .art h1{font-size:clamp(2.1rem,5vw,3.4rem)}
     .art figure{margin:36px 0}
     .art img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
     .art .prose p{font-size:1.08rem}

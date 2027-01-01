@@ -53,3 +53,12 @@ Op de site staan twee neonteksten: "Hotter than your ex" en "Feed me steak and t
 - Parmaham, prosciutto, pancetta, bacon en spek zijn varkensvlees en staan op de kaart met het label "Niet halal".
 - Carpaccio Salade is rundercarpaccio.
 - Bezorgkosten, minimumbedragen, bezorgtijden en betaalmethode staan op /bezorgen-amstelveen/.
+
+## Eigen reserveringen (venster rechtsonder, nog niet live)
+- Waar moeten aanvragen binnenkomen? Nu: per e-mail op het adres uit site.ts.
+- Bevestigen jullie elke aanvraag zelf, of moet een gast direct een vaste tafel krijgen? Nu: zelf bevestigen.
+- Stopt TheFork, of blijft het ernaast bestaan? Bij twee systemen kan een tafel dubbel geboekt worden.
+- Tot welke tijd kun je reserveren (nu 23:30), tot hoeveel personen (nu 20) en hoe ver vooruit (nu 90 dagen)?
+- Hoe lang bewaren jullie reserveringsmails?
+- Wat is het webadres van Mafix? Dan kan de vermelding een link worden.
+- Op de foto van het Hamburger Menu (ook in de bestelwinkel) ligt bacon, maar het gerecht heeft geen label 'Niet halal'. Klopt de foto of het label?
