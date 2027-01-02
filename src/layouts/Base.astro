@@ -99,13 +99,14 @@ const phoneIco = 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.
   gtag('js', new Date());
 </script>}
 {site.gtmId && <script is:inline define:vars={{ gtm: site.gtmId }}>
-  // Snelheid: Google Tag Manager (±440 KB JavaScript) pas laden na de eerste interactie of 4 s na het laden van de pagina.
-  (function () {
+  // Snelheid: meetscripts van Google (±440 KB JavaScript) pas laden na de eerste interactie of 6 s na het laden van de pagina.
+  window.__tpLater = function (fn) {
     var done = 0;
-    function load() { if (done) return; done = 1; dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm; document.head.appendChild(s); }
+    function load() { if (done) return; done = 1; fn(); }
     ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) { addEventListener(e, load, { once: true, passive: true }); });
-    addEventListener('load', function () { setTimeout(load, 4000); });
-  })();
+    addEventListener('load', function () { setTimeout(load, 6000); });
+  };
+  __tpLater(function () { dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + gtm; document.head.appendChild(s); });
 </script>}
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
@@ -119,16 +120,18 @@ const phoneIco = 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.
   function gtag(){dataLayer.push(arguments);}
   window.gtag = gtag;
   gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
-  window.__tpLoadGa = function () {
+  window.__tpLoadGa = function (later) {
     if (window.__tpGaLoaded) return; window.__tpGaLoaded = 1; window.__tpGa = 1;
     gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
-    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4; document.head.appendChild(s);
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
+    // Meteen laden na 'Akkoord'; bij een volgend bezoek pas na de eerste interactie. Metingen staan intussen in de wachtrij (dataLayer).
+    var add = function () { document.head.appendChild(s); }; if (later && window.__tpLater) __tpLater(add); else add();
     gtag('js', new Date());
     // TODO-CONTROLEREN: cross-domain werkt alleen als Sitedish/TheFork hetzelfde GA4-ID kunnen laden.
     gtag('config', ga4, { linker: { domains: ['telepizza.sitedish.shop', 'widget.thefork.com'] } });
     if (ads) gtag('config', ads);
   };
-  try { if (localStorage.getItem('tp-consent') === 'yes') window.__tpLoadGa(); } catch (e) {}
+  try { if (localStorage.getItem('tp-consent') === 'yes') window.__tpLoadGa(true); } catch (e) {}
 </script>}
 <meta name="theme-color" content="#fbf3e6" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -283,7 +286,7 @@ const phoneIco = 'M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.
   }, 1000); });
 </script>
 <script is:inline>(function(){var m=document.querySelector('.mbar'),b=document.querySelector('.band');if(!b||!window.IntersectionObserver)return;new IntersectionObserver(function(e){m.classList.toggle('away',e[0].isIntersecting||e[0].boundingClientRect.top<0)}).observe(b)})();</script>
-{overlay && <script is:inline>(function(){var h=document.getElementById('top');var m=document.querySelector('.mbar');function f(){h.classList.toggle('solid',scrollY>40);if(m)m.classList.toggle('show',scrollY>innerHeight*.7)}addEventListener('scroll',f,{passive:true});f();})();</script>}
+{overlay && <script is:inline>(function(){var h=document.getElementById('top');var m=document.querySelector('.mbar');function f(){h.classList.toggle('solid',scrollY>40);if(m)m.classList.toggle('show',scrollY>innerHeight*.7)}addEventListener('scroll',f,{passive:true});addEventListener('load',f);})();</script>}
 <script is:inline>
   // ⓘ bij "Halal vlees": van link naar knop met popover. Sluit met Esc, klik buiten of nog een keer tikken; blijft binnen het scherm.
   (function () {

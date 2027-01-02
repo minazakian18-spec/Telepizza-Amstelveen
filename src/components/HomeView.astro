@@ -148,7 +148,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage
       <div class="btns"><a class="btn primary" href={site.reserveUrl!} rel="noopener">{t.reserve}</a><a class="btn" href={site.orderUrl!} rel="noopener">{t.order}</a></div>
       <div class="links"><a class="lnk" href={menu}>{t.viewMenu}</a><a class="lnk" href={pathFor(lang, 'catering')}>{t.nav.catering}</a></div>
     </div>
-    <img class="bord" data-defer-src={ph('pizza-vers-md')} data-defer-srcset={`${ph('pizza-vers-sm')} 520w, ${ph('pizza-vers-md')} 840w, ${ph('pizza-vers')} 1200w`} sizes="(min-width:1000px) 52vw, 104vw" alt={PA['pizza-salami-champignons-paprika']} width="1200" height="1036" decoding="async" />
+    <img class="bord" data-defer-src={ph('pizza-vers-md')} data-defer-srcset={`${ph('pizza-vers-sm')} 520w, ${ph('pizza-vers-m')} 680w, ${ph('pizza-vers-md')} 840w, ${ph('pizza-vers')} 1200w`} sizes="(min-width:1000px) 52vw, 104vw" alt={PA['pizza-salami-champignons-paprika']} width="1200" height="1036" decoding="async" />
   </div></section>
 
   <section class="sec green tafel"><div class="wrap">
@@ -213,10 +213,10 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage
     {lang === 'nl' && <KeywordLinks current="/" />}</div>
   </div></section>
   <script is:inline>
-    // Slides 2+ pas 2,5 s na window.load laden; de wisseling start 4 s na load (niet bij prefers-reduced-motion).
+    // Slides 2+ pas 1,5 s na window.load laden; de wisseling start 4 s na load (niet bij prefers-reduced-motion).
     (function () { var h = document.querySelector('.hero'); if (!h || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       var s = h.querySelectorAll('img[data-src]'); if (!s.length) return;
-      addEventListener('load', function () { setTimeout(function () { s.forEach(function (i) { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; }); }, 2500);
+      addEventListener('load', function () { setTimeout(function () { s.forEach(function (i) { if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; }); }, 1500);
         setTimeout(function () { h.classList.add('run'); }, 4000); }); })();
     // Extra slides pas na het laden van de pagina; de video pas als hij in beeld komt. Zo laadt de hoofdfoto als eerste.
     (function () { var v = document.querySelector('.welcome video'); if (!v || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

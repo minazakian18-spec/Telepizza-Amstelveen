@@ -5,7 +5,7 @@ import { menu } from '../data/menu';
 import { dishes, dishName, notHalalLabel, eur as eurL } from '../data/dishes';
 import { sitedishPhoto } from '../data/sitedish-photos';
 import { sectionNames, sectionNotes, descEn } from '../i18n/menu';
-import { media } from '../lib/media';
+import { media, rondSet } from '../lib/media';
 import type { Lang } from '../i18n/ui';
 const { lang = 'nl', label = 'Menu' } = Astro.props as { lang?: Lang; label?: string };
 const nl = lang === 'nl';
@@ -54,7 +54,7 @@ const sections = menu.map(s => { const items = s.items.map(i => ({ ...i, img: ph
       <div class="items">
         {s.items.map(i => (
           <article class="it" data-pork={i.notHalal ? '1' : undefined}>
-            {i.img ? <img src={i.img} alt={i.name + ' bij Telepizza Amstelveen'} width="104" height="104" loading="lazy" decoding="async" /> : s.plates && <span class="noimg" aria-hidden="true"></span>}
+            {i.img ? <img src={i.img} srcset={rondSet(i.img)} sizes={rondSet(i.img) && '104px'} alt={i.name + ' bij Telepizza Amstelveen'} width="104" height="104" loading="lazy" decoding="async" /> : s.plates && <span class="noimg" aria-hidden="true"></span>}
             <div class="itx"><div class="ith"><div><h3>{dishName[i.name]?.[lang] ?? i.name}</h3>{i.notHalal && <>{" "}<span class="nh">{notHalalLabel[lang] ?? notHalalLabel.en}</span></>}</div>{" "}<span class="price" dir="ltr">{i.priceText ?? (i.price != null ? eur(i.price) : '')}</span></div>{" "}{i.description && <p lang={nl ? undefined : 'en'}>{desc(i.description)}</p>}</div>
           </article>
         ))}

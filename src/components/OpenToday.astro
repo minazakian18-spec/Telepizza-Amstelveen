@@ -18,9 +18,11 @@ const special = Object.fromEntries(site.specialHours.map(s => [s.date, s.closed 
 ---
 <p class="open-today" data-open={t.open} data-closed={t.closed} data-close={JSON.stringify(close)} data-special={JSON.stringify(special)}><span class="dot" aria-hidden="true"></span><span class="ot">{t.fallback}</span></p>
 <script is:inline>(function(){document.querySelectorAll('.open-today').forEach(function(p){
-  var c=JSON.parse(p.dataset.close),sp=JSON.parse(p.dataset.special||'{}'),now=new Date(),f=function(o,d){return new Intl.DateTimeFormat('en-CA',Object.assign({timeZone:'Europe/Amsterdam'},o)).format(d||now)};
-  var cl=function(d){var iso=f({year:'numeric',month:'2-digit',day:'2-digit'},d);if(iso in sp)return sp[iso];return c[new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Amsterdam',weekday:'long'}).format(d)]};
-  var hm=f({hour:'2-digit',minute:'2-digit',hour12:false}).replace(/^24/,'00'),t=cl(now);
+  var c=JSON.parse(p.dataset.close),sp=JSON.parse(p.dataset.special||'{}'),now=new Date();
+  // Eén datumopmaker (het aanmaken kost op telefoons tientallen milliseconden)
+  var F=new Intl.DateTimeFormat('en-US',{timeZone:'Europe/Amsterdam',year:'numeric',month:'2-digit',day:'2-digit',weekday:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),g=function(d){var o={};F.formatToParts(d).forEach(function(x){o[x.type]=x.value});return o};
+  var cl=function(d){var o=g(d),iso=o.year+'-'+o.month+'-'+o.day;if(iso in sp)return sp[iso];return c[o.weekday]};
+  var n=g(now),hm=n.hour+':'+n.minute,t=cl(now);
   if(hm<'06:00'){var y=cl(new Date(now.getTime()-864e5));if(y&&y<'12:00'&&hm<y)t=y}p.querySelector('.ot').textContent=t?p.dataset.open+' '+t:p.dataset.closed;p.classList.toggle('closed',!t)})})();</script>
 <style>
   .open-today{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font:700 .9rem/1.2 var(--sans)}

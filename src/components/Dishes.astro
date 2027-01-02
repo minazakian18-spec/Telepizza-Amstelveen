@@ -1,7 +1,7 @@
 ---
 // Gerechten als ronde borden op een donkere tafel: foto, naam, prijs en omschrijving.
 import { eur, dishName, notHalalLabel, type Dish } from '../data/dishes';
-import { media } from '../lib/media';
+import { media, rondSet } from '../lib/media';
 import type { Lang } from '../i18n/ui';
 interface Props { later?: boolean; items: Dish[]; lang?: Lang }
 const { items, lang = 'nl', later = false } = Astro.props;
@@ -21,7 +21,7 @@ const plate = (img: string) => media(`menu/rond/${img}.webp`) ?? media(`menu/bor
 <div class="plates" style={`--n:${cols}`}>
   {items.map(d => { const src = plate(d.img); return (
     <article class="pl">
-      {src && <img class="plate" src={later ? undefined : src} data-defer-src={later ? src : undefined} alt={`${dishName[d.name]?.[lang] ?? d.name}, Telepizza Amstelveen`} width="420" height="420" loading="lazy" decoding="async" />}
+      {src && <img class="plate" src={later ? undefined : src} data-defer-src={later ? src : undefined} srcset={later ? undefined : rondSet(src)} data-defer-srcset={later ? rondSet(src) : undefined} sizes={rondSet(src) && '(min-width:1000px) 290px, (min-width:760px) 30vw, 44vw'} alt={`${dishName[d.name]?.[lang] ?? d.name}, Telepizza Amstelveen`} width="420" height="420" loading="lazy" decoding="async" />}
       <h3>{dishName[d.name]?.[lang] ?? d.name}</h3>{" "}
       <p class="pl-m"><span class="price" dir="ltr">{eur(d.price, lang)}</span>{d.tag && <>{" "}<span class="tag">{tag(d.tag)}</span></>}{d.notHalal && <>{" "}<span class="tag nh">{notHalalLabel[lang] ?? notHalalLabel.en}</span></>}</p>
       <p class="pl-d" lang={lang === 'nl' ? undefined : 'en'}>{lang === 'nl' ? d.text : d.en ?? d.text}</p>

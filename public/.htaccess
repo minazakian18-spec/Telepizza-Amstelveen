@@ -44,6 +44,9 @@ RewriteRule ^blog/wat-is-een-kapsalon/?$ /shoarma-amstelveen/ [R=301,L]
 RewriteRule ^account/?$ / [R=301,L]
 RewriteRule ^(en|de|fr|it|es|tr|ar)/account/?$ /$1/ [R=301,L]
 
+# MCP-server voor AI-assistenten (alleen lezen)
+RewriteRule ^mcp/?$ /mcp.php [L]
+
 # AI-agents die om Markdown vragen (Accept: text/markdown) krijgen index.md als die bestaat
 RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
 RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}index.md -f

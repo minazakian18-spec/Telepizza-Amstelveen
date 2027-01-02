@@ -66,6 +66,10 @@
 /* Vier foto's in het midden: op de computer alle vier naast elkaar, op de telefoon veegbaar */
 .fotos{display:flex;gap:16px;width:100%;min-width:0;overflow-x:auto;scrollbar-width:none;padding:6px 0 26px}
 .fotos::-webkit-scrollbar{display:none}
+/* Snelheid: onderdelen onder de vouw pas berekenen als ze bijna in beeld komen. --h is de geschatte hoogte (zonder witrand; telefoon / computer). */
+main>section:nth-of-type(n+4),main>#reviews{content-visibility:auto;contain-intrinsic-size:auto var(--h,640px)}
+main>.tafel{--h:1755px}main>.hello{--h:887px}main>.welcome{--h:1089px}main>.welcome+.sec{--h:1758px}main>#reviews{--h:863px}main>.alt{--h:611px}main>.waarom{--h:1394px}main>.faq{--h:835px}main>.band{--h:453px}
+@media(min-width:1000px){main>section{--h:450px}main>.tafel{--h:1150px}main>.hello{--h:813px}main>.welcome{--h:622px}main>.welcome+.sec{--h:454px}main>.alt{--h:483px}main>.waarom{--h:635px}main>.faq{--h:553px}main>.band{--h:387px}}
 /* Scroll-snap pas na het laden (klasse .snap op html): snap bij de eerste weergave telt in Chrome als scrollen en blokkeert de LCP-meting. */
 html.snap .fotos{scroll-snap-type:x mandatory}
 .fotos img{flex:0 0 74%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;scroll-snap-align:center;box-shadow:0 12px 22px rgba(74,46,30,.2)}
